@@ -73,7 +73,11 @@ html[data-theme="light"] body { background-color: var(--ls-bg) !important; color
 html[data-theme="light"] body::before { opacity: 0 !important; }
 html[data-theme="light"] body::after { opacity: 0.18 !important; mix-blend-mode: multiply; }
 html[data-theme="light"]::after,
-html[data-theme="light"] .ios-safe-area-cap { background: var(--ls-bg) !important; }
+/* Notch / status-bar strip: every cap layer and the root take the theme colour
+   (the root is what Safari falls back to for the bar tint and overscroll). */
+html[data-theme="light"] { background-color: var(--ls-bg) !important; }
+html[data-theme="light"] .ios-safe-area-cap,
+html[data-theme="light"]::after { background: var(--ls-bg) !important; }
 html[data-theme="light"] ::selection { background: var(--ls-aqua); color: var(--ls-ink); }
 html[data-theme="light"] a { color: var(--ls-aqua-deep); }
 html[data-theme="light"] a:hover { color: var(--ls-aqua-ink); }
@@ -93,9 +97,12 @@ html[data-theme="light"] .filmshelf-scroll::-webkit-scrollbar-thumb,
 html[data-theme="light"] .hm-scroll::-webkit-scrollbar-thumb { background: var(--ls-aqua-line) !important; }
 
 /* ---- Navbar ---------------------------------------------------------------- */
+/* Fully opaque: a see-through bar lets scrolled text show through, and iOS
+   Safari only colour-blocks the status bar / notch strip from an opaque
+   fixed bar at the top edge. */
 html[data-theme="light"] #mainNav,
 html[data-theme="light"] #mainNav::before {
-	background: rgba(243, 250, 249, 0.94) !important;
+	background: var(--ls-bg) !important;
 	box-shadow: 0 1px 0 var(--ls-line), 0 6px 20px rgba(15, 42, 44, 0.06) !important;
 }
 html[data-theme="light"] #mainNav .navbar-brand { color: var(--ls-ink) !important; }

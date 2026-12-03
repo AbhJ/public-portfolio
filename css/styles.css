@@ -77,6 +77,19 @@ main, #mainNav {
 
 html {
 	scroll-behavior: smooth;
+	/* Root colour = theme colour: iOS Safari uses it for the status-bar /
+	   notch tint and the overscroll area when nothing else covers them. */
+	background-color: #08090d;
+}
+
+/* The corner vignette (body::before) and paper grain (body::after) are
+   full-screen fixed layers stacked ABOVE the navbar. On iOS Safari a
+   transparent fixed layer at the top edge stops it colour-blocking the
+   status bar from the navbar, so page text shows above the notch. They are
+   barely visible on a phone anyway, so touch screens don't get them. */
+@media (hover: none) and (pointer: coarse) {
+	body::before,
+	body::after { content: none !important; display: none !important; }
 }
 
 :root {

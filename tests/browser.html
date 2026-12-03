@@ -177,6 +177,14 @@
 			return c && Math.max(c.r, c.g, c.b) - Math.min(c.r, c.g, c.b) > 60;
 		})());
 
+		section("Theme: iOS notch strip colour-blocks in light");
+		const solid = (c) => { const p = parse(c); return p && p.a === 1 ? p : null; };
+		const navBg = solid(w.getComputedStyle(d.getElementById("mainNav")).backgroundColor);
+		check("light navbar background is fully opaque", !!navBg && L(navBg) > 0.8, w.getComputedStyle(d.getElementById("mainNav")).backgroundColor);
+		check("light root (html) background is sea mist", w.getComputedStyle(d.documentElement).backgroundColor === "rgb(243, 250, 249)");
+		check("html::after notch cap is light, not dark", L(parse(w.getComputedStyle(d.documentElement, "::after").backgroundColor)) > 0.8);
+		check("cap div and nav::before cap are light", L(parse(w.getComputedStyle(d.querySelector(".ios-safe-area-cap")).backgroundColor)) > 0.8 && L(parse(w.getComputedStyle(d.getElementById("mainNav"), "::before").backgroundColor)) > 0.8);
+
 		section("Theme: contrast (light, every visible text node)");
 		for (const id of ["mainNav", "page-top"]) void id;
 		const sections = ["mainNav", ...[...d.querySelectorAll("header.masthead, main section[id], footer")].map((s) => s.id || s.tagName.toLowerCase())];

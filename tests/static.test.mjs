@@ -58,6 +58,17 @@ check("only empty heatmap cells are re-coloured (activity levels keep their colo
 check("expanded photos (lightbox + viewer) get a light backdrop and light buttons", /html\[data-theme="light"\] \.lightbox,\s*html\[data-theme="light"\] \.media-viewer \{ background: rgba\(243, 250, 249/.test(light) && /html\[data-theme="light"\] \.mv-btn \{ background: var\(--ls-surface\)/.test(light));
 check("reduced motion disables the theme cross-fade", /prefers-reduced-motion: reduce\)\s*\{\s*html\.pv-theme-anim/.test(light));
 
+section("iOS notch / status-bar strip");
+{
+	const styles = read("css/styles.css");
+	check("root has the dark theme colour (Safari's bar-tint fallback)", /\nhtml \{[^}]*background-color: #08090d;/.test(styles));
+	check("light theme: root takes the light colour", /html\[data-theme="light"\] \{ background-color: var\(--ls-bg\) !important; \}/.test(light));
+	check("light theme: navbar is fully opaque (no text showing through)", /html\[data-theme="light"\] #mainNav,\s*html\[data-theme="light"\] #mainNav::before \{[^}]*background: var\(--ls-bg\) !important/.test(light) && !/#mainNav[^{]*\{[^}]*background: rgba\(243, 250, 249, 0\.9/.test(light));
+	check("light theme: every notch cap layer is light (cap div + html::after + nav::before)", /html\[data-theme="light"\] \.ios-safe-area-cap,\s*html\[data-theme="light"\]::after \{ background: var\(--ls-bg\)/.test(light));
+	check("touch screens drop the full-screen fixed overlays stacked above the navbar", /@media \(hover: none\) and \(pointer: coarse\) \{\s*body::before,\s*body::after \{ content: none/.test(styles));
+	check("viewport still opts into edge-to-edge (viewport-fit=cover)", /viewport-fit=cover/.test(html));
+}
+
 section("Light theme: wiring in index.html");
 const iEnh = html.indexOf("css/enhance.css"), iLight = html.indexOf("css/theme-light.css");
 check("theme-light.css is linked", iLight > 0);
