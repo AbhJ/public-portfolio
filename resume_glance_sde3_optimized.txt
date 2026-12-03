@@ -1,0 +1,74 @@
+ABHIJAY MITRA
+mitraabhijay@gmail.com | +919038077746 | abhj.github.io | LinkedIn: linkedin.com/in/abhj | GitHub: github.com/AbhJ
+
+PROFESSIONAL SUMMARY
+Backend Software Engineer with 3+ years building and operating production microservices at scale at Salesforce. Expert in component ownership, low-level design, and distributed systems. Proven track record in Java/Spring ecosystems, SQL/NoSQL databases, and Gen-AI integration. Reduced customer incidents by 80% and dispute queries by 45% through scalable system design and comprehensive testing.
+
+TECHNICAL SKILLS
+Languages: Java, C++, Python, JavaScript, TypeScript, Kotlin, SQL
+Backend & Frameworks: Spring Boot, Spring Framework, Maven, Bazel, REST APIs, Microservices Architecture
+Databases: PostgreSQL, MongoDB, MySQL, SOQL | Schema design, query optimization, indexing strategies
+Cloud & Infrastructure: AWS, Google Cloud Platform, Salesforce Platform, Heroku
+Data Processing: Data pipelines, batch processing, ETL workflows, petabyte-scale data handling
+Observability & Operations: Monitoring, logging, alerting, incident response, on-call rotations, production debugging
+Tools & Platforms: Git, Docker, Postman, NodeJS, JQuery, React JS
+AI/ML: Einstein NER, Google Speech-to-Text, Metamind Einstein, Gen-AI integration (Agentforce)
+Specialized: Low-Level Design (LLD), High-Level Design (HLD), Distributed Systems, Cost Optimization
+
+PROFESSIONAL EXPERIENCE
+
+Salesforce, Financial Services Cloud | Bangalore, India
+Member of Technical Staff (SDE 2) | June 2022 - Present
+
+Component Ownership & Microservices:
+• Own end-to-end lifecycle of 2+ business entities serving organization-wide integrations across Financial Services Cloud, enabling code reuse and seamless cross-cloud functionality
+• Architected and delivered Flexible Hierarchy system with Graph Viewer (interactive node-edge UI with paginated loading) and Grid Viewer (tree-table supporting 2000+ node batch fetching via GraphQL)
+• Built Async Validation Framework using message queues for large-scale hierarchy validation, ensuring data integrity at scale
+
+Low-Level Design & System Architecture:
+• Created comprehensive LLD for Service Process Studio validation rules covering dependency verification, sequencing logic, and business rule compliance—reduced customer production incidents by 80%
+• Designed and implemented multi-object directed-graph data model for corporate ownership, KYC/AML, and fund structures
+• Architected junction entities connecting Enterprise Product Catalog with Service Process Studio, exposing Process Definitions as Products—cut dispute resolution queries by 45%
+
+Gen-AI & Advanced Features:
+• Developed OOTB Gen-AI Agentforce capabilities on Financial Services Cloud business entities, integrating conversational AI into core CRM workflows
+• Won Industries Gen-AI Hackathon (APAC, 2024) for innovative AI-driven financial services solutions
+
+Production Operations & Quality:
+• Implemented comprehensive testing strategy: unit tests, functional tests, Jest, Selenium test suites ensuring production reliability
+• Handle bug investigations, flaky test triage, and user escalations under tight SLA deadlines
+• Participate in code reviews, incident response, and production monitoring ensuring operational excellence
+• Tech Stack: Java, JavaScript, Spring, Maven, Bazel, PostgreSQL, MongoDB, GraphQL, SOQL
+
+Recognition: T&P All Star Award (2025) - Top 169 engineers across 20,000+ Technology & Product organization
+
+Salesforce, Health Cloud | Bangalore, India (Remote)
+Software Engineering Intern | May 2021 - July 2021
+• Built Health Cloud prototype automating medical voice conversation recognition and patient data registration using Google Speech-to-Text and Einstein NER APIs
+• Developed end-to-end system eliminating manual data entry for healthcare registrars through automated voice processing
+• Won InTurn Hackathon (2021) among Salesforce intern cohort
+• Tech Stack: Java, JavaScript, Spring Boot, Google Cloud Platform
+
+Proficient Vision Solutions | Kolkata, India
+Software Engineering Intern | November 2019 - December 2019
+• Developed real-time video de-hazing pipeline processing HD streams using CUDA C for GPU-accelerated histogram equalization
+• Built RSA-based software licensing system encrypting machine credentials for production deployment to West Bengal Police
+• Tech Stack: CUDA C, C, Image Processing, Cryptography
+
+EDUCATION
+Indian Institute of Technology (IIT) Kharagpur | 2018 - 2022
+Bachelor of Technology (B.Tech)
+• Major: Electrical Engineering (Instrumentation) - CGPA: 8.83/10
+• Minor: Computer Science and Engineering - CGPA: 8.84/10
+
+ACHIEVEMENTS & RECOGNITION
+• T&P All Star Award, Salesforce (2025) - Peer-nominated top performer award
+• Winner: Industries Hackathon [Gen AI], Salesforce Asia Pacific (2024)
+• Winner: InTurn Hackathon, Salesforce Intern Cohort (2021)
+• Codeforces Expert: Max rating 1877 (username: abj)
+• Codechef 5-Star: Max rating 2030 (username: abhj)
+• Global Rank 311: Google KickStart Round E (2021)
+• Global Rank 42: Codechef Summer Code Challenge (2021)
+• Qualified: Facebook Hacker Cup Round 2 (2021)
+• All India Rank 2157: IIT JEE Advanced (99.9 percentile, 2018)
+• Rank 92: WBJEE (99.9 percentile, 2018)

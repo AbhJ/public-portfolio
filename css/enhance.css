@@ -1,0 +1,709 @@
+/* ==========================================================================
+   UI + ACCESSIBILITY ENHANCEMENTS — layered on top of styles.css.
+   Paired with js/enhance.js (loaded after main.js).
+   Palette reuses the existing Midnight Forge tokens (brass / bone / steel).
+   ========================================================================== */
+
+:root {
+	--pv-brass: #b59760;
+	--pv-brass-dim: rgba(181, 151, 96, 0.35);
+	--pv-ink: #08090d;
+	--pv-panel: rgba(14, 16, 22, 0.92);
+	--pv-line: rgba(255, 255, 255, 0.08);
+	--pv-bone: #cfd2d6;
+}
+
+/* ---- 1. Typography polish ---------------------------------------------- */
+/* Balanced headings (no lonely last word) and nicer paragraph rag. */
+h1, h2, h3, h4, .page-section-heading, .masthead-heading, .film-title, .book-title {
+	text-wrap: balance;
+}
+p, li, .timeline-body {
+	text-wrap: pretty;
+}
+
+/* ---- 2. Keyboard focus that is actually visible ------------------------- */
+:focus-visible {
+	outline: 2px solid var(--pv-brass) !important;
+	outline-offset: 3px !important;
+	border-radius: 8px;
+}
+
+/* ---- 3. Pointer spotlight on cards ------------------------------------- */
+/* preview.js writes --pv-x / --pv-y (pointer position inside the card). A
+   soft brass radial follows the cursor; invisible until hover. */
+.pv-spot {
+	position: relative;
+	isolation: isolate;
+}
+.pv-spot::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	pointer-events: none;
+	opacity: 0;
+	transition: opacity 0.35s ease;
+	background: radial-gradient(
+		420px circle at var(--pv-x, 50%) var(--pv-y, 50%),
+		rgba(181, 151, 96, 0.13),
+		transparent 45%
+	);
+	z-index: 1;
+}
+.pv-spot:hover::after {
+	opacity: 1;
+}
+
+/* ---- 4. Shelf rails: edge fades + arrow buttons ------------------------- */
+.pv-rail {
+	position: relative;
+}
+/* Fade the clipped edges so it reads as "scrolls sideways". The fade on a
+   side is dropped once you reach that end (classes toggled by preview.js). */
+.pv-rail > .bookshelf-scroll,
+.pv-rail > .filmshelf-scroll {
+	-webkit-mask-image: linear-gradient(to right, transparent 0, #000 48px, #000 calc(100% - 48px), transparent 100%);
+	mask-image: linear-gradient(to right, transparent 0, #000 48px, #000 calc(100% - 48px), transparent 100%);
+}
+.pv-rail.pv-at-start > .bookshelf-scroll,
+.pv-rail.pv-at-start > .filmshelf-scroll {
+	-webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 48px), transparent 100%);
+	mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 48px), transparent 100%);
+}
+.pv-rail.pv-at-end > .bookshelf-scroll,
+.pv-rail.pv-at-end > .filmshelf-scroll {
+	-webkit-mask-image: linear-gradient(to right, transparent 0, #000 48px, #000 100%);
+	mask-image: linear-gradient(to right, transparent 0, #000 48px, #000 100%);
+}
+.pv-rail.pv-at-start.pv-at-end > .bookshelf-scroll,
+.pv-rail.pv-at-start.pv-at-end > .filmshelf-scroll {
+	-webkit-mask-image: none;
+	mask-image: none;
+}
+
+.pv-rail-btn {
+	position: absolute;
+	top: 40%;
+	transform: translateY(-50%);
+	z-index: 5;
+	width: 42px;
+	height: 42px;
+	border-radius: 50%;
+	border: 1px solid var(--pv-brass-dim);
+	background: var(--pv-panel);
+	color: var(--pv-bone);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 0.9rem;
+	cursor: pointer;
+	opacity: 0;
+	transition: opacity 0.25s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.pv-rail-btn--prev { left: -6px; }
+.pv-rail-btn--next { right: -6px; }
+.pv-rail:hover .pv-rail-btn,
+.pv-rail-btn:focus-visible {
+	opacity: 1;
+}
+.pv-rail-btn:hover {
+	border-color: var(--pv-brass);
+	color: #fff;
+}
+.pv-rail.pv-at-start .pv-rail-btn--prev,
+.pv-rail.pv-at-end .pv-rail-btn--next {
+	opacity: 0 !important;
+	pointer-events: none;
+}
+/* Touch devices swipe natively — no arrows. */
+@media (hover: none), (max-width: 767.98px) {
+	.pv-rail-btn { display: none; }
+}
+
+/* ---- 5. Poster / cover fade-in (no more pop-in) ------------------------ */
+.pv-fade {
+	opacity: 0;
+	transition: opacity 0.5s ease;
+}
+.pv-fade.pv-loaded {
+	opacity: 1;
+}
+
+/* ---- 7. Command palette (⌘K / Ctrl+K) --------------------------------- */
+.pv-k-hint {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+	margin-left: 1rem;
+	padding: 0.3rem 0.6rem;
+	border-radius: 8px;
+	border: 1px solid var(--pv-line);
+	background: rgba(255, 255, 255, 0.03);
+	color: rgba(255, 255, 255, 0.6);
+	font-size: 0.72rem;
+	letter-spacing: 0.04em;
+	text-transform: none;
+	cursor: pointer;
+	transition: border-color 0.2s ease, color 0.2s ease;
+}
+.pv-k-hint:hover {
+	border-color: var(--pv-brass-dim);
+	color: #fff;
+}
+.pv-k-hint kbd {
+	font-family: inherit;
+	font-size: 0.7rem;
+	padding: 0.05rem 0.35rem;
+	border-radius: 4px;
+	background: rgba(255, 255, 255, 0.08);
+	color: inherit;
+	box-shadow: none;
+}
+
+.pv-palette {
+	position: fixed;
+	inset: 0;
+	z-index: 20000;
+	display: none;
+	align-items: flex-start;
+	justify-content: center;
+	padding: 12vh 1rem 1rem;
+	background: rgba(4, 5, 8, 0.6);
+	-webkit-backdrop-filter: blur(6px);
+	backdrop-filter: blur(6px);
+}
+.pv-palette.pv-open {
+	display: flex;
+	animation: pv-fade-in 0.15s ease;
+}
+@keyframes pv-fade-in {
+	from { opacity: 0; }
+	to   { opacity: 1; }
+}
+.pv-palette-box {
+	width: min(560px, 100%);
+	border-radius: 16px;
+	border: 1px solid var(--pv-brass-dim);
+	background: #0e1016;
+	box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
+	overflow: hidden;
+	animation: pv-rise 0.18s ease;
+}
+@keyframes pv-rise {
+	from { transform: translateY(8px) scale(0.98); opacity: 0; }
+	to   { transform: none; opacity: 1; }
+}
+.pv-palette-input {
+	width: 100%;
+	padding: 1rem 1.15rem;
+	border: 0;
+	border-bottom: 1px solid var(--pv-line);
+	background: transparent;
+	color: #fff;
+	font-size: 1rem;
+	outline: none !important;
+}
+.pv-palette-input::placeholder {
+	color: rgba(255, 255, 255, 0.4);
+}
+.pv-palette-list {
+	list-style: none;
+	margin: 0;
+	padding: 0.4rem;
+	max-height: 52vh;
+	overflow-y: auto;
+}
+.pv-palette-item {
+	display: flex;
+	align-items: center;
+	gap: 0.8rem;
+	padding: 0.65rem 0.8rem;
+	border-radius: 10px;
+	color: rgba(255, 255, 255, 0.8);
+	cursor: pointer;
+	font-size: 0.92rem;
+}
+.pv-palette-item i,
+.pv-palette-item .pv-ico {
+	width: 1.1rem;
+	text-align: center;
+	color: var(--pv-brass);
+}
+.pv-palette-item .pv-kind {
+	margin-left: auto;
+	font-size: 0.7rem;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: rgba(255, 255, 255, 0.35);
+}
+.pv-palette-item[aria-selected="true"] {
+	background: rgba(181, 151, 96, 0.12);
+	color: #fff;
+}
+.pv-palette-empty {
+	padding: 1rem;
+	text-align: center;
+	color: rgba(255, 255, 255, 0.4);
+	font-size: 0.9rem;
+}
+.pv-palette-foot {
+	display: flex;
+	gap: 1rem;
+	padding: 0.55rem 1rem;
+	border-top: 1px solid var(--pv-line);
+	font-size: 0.72rem;
+	color: rgba(255, 255, 255, 0.4);
+}
+
+/* ---- 8. Toast (used by "copy email") ----------------------------------- */
+.pv-toast {
+	position: fixed;
+	left: 50%;
+	bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+	transform: translate(-50%, 20px);
+	z-index: 20001;
+	padding: 0.6rem 1.1rem;
+	border-radius: 999px;
+	border: 1px solid var(--pv-brass-dim);
+	background: #0e1016;
+	color: #fff;
+	font-size: 0.85rem;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.pv-toast.pv-show {
+	opacity: 1;
+	transform: translate(-50%, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.pv-palette.pv-open, .pv-palette-box { animation: none; }
+	.pv-fade { transition: none; opacity: 1; }
+	.pv-spot::after { display: none; }
+}
+
+/* ---- 10. Skip bar (first Tab): skip link + shortcuts + keyboard note --- */
+.pv-skipbar {
+	position: fixed;
+	top: 0.75rem;
+	left: 0.75rem;
+	z-index: 100010;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem 0.75rem;
+	max-width: calc(100vw - 1.5rem);
+	padding: 0.5rem;
+	border-radius: 14px;
+	border: 1px solid var(--pv-brass-dim);
+	background: var(--pv-panel);
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+	transform: translateY(-250%);
+	transition: transform 0.15s ease;
+}
+.pv-skipbar:focus-within { transform: none; }
+.pv-skipbar-note {
+	margin: 0;
+	padding: 0 0.4rem;
+	color: var(--pv-bone);
+	font-size: 0.82rem;
+}
+.pv-skip--alt {
+	border: 0;
+	background: transparent;
+	color: var(--pv-bone) !important;
+	box-shadow: inset 0 0 0 1px var(--pv-brass-dim);
+	cursor: pointer;
+}
+.pv-skipbar .pv-skip { position: static; transform: none; }
+.pv-skip {
+	position: fixed;
+	top: 0.75rem;
+	left: 0.75rem;
+	z-index: 100010;
+	padding: 0.6rem 1rem;
+	border-radius: 10px;
+	background: var(--pv-brass);
+	color: var(--pv-ink) !important;
+	font-weight: 700;
+	font-size: 0.85rem;
+	text-decoration: none !important;
+	transform: translateY(-200%);
+	transition: transform 0.15s ease;
+}
+.pv-skip:focus,
+.pv-skip:focus-visible {
+	transform: none;
+}
+main:focus { outline: none !important; }
+/* Headings/sections that receive focus only as a jump target (nav links,
+   search results) shouldn't draw a ring — the next Tab continues from them. */
+[tabindex="-1"]:focus { outline: none !important; }
+/* Keep keyboard-focused elements clear of the fixed navbar (top) and the
+   floating scroll button (bottom) when the browser scrolls them into view. */
+html {
+	scroll-padding-top: 96px;
+	scroll-padding-bottom: 88px;
+}
+
+/* ---- 11. Focus inside scrollers: draw the ring inside the card so the
+   shelf's overflow clipping doesn't hide it. ------------------------------ */
+.bookshelf-scroll :focus-visible,
+.filmshelf-scroll :focus-visible,
+.hm-grid :focus-visible {
+	outline-offset: -3px !important;
+}
+.hm-grid .hm-cell:focus-visible {
+	outline-width: 2px !important;
+	outline-offset: 0 !important;
+	border-radius: 2px;
+}
+.pv-rail-btn:disabled {
+	opacity: 0 !important;
+	pointer-events: none;
+}
+
+/* ---- 12. Search: content results + jump highlight ----------------------- */
+.pv-palette-item .pv-txt {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	gap: 0.15rem;
+}
+.pv-palette-item .pv-ttl {
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.pv-palette-item .pv-snip {
+	font-size: 0.78rem;
+	color: rgba(255, 255, 255, 0.5);
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+.pv-palette-item .pv-kind { flex-shrink: 0; }
+.pv-palette-item mark {
+	background: rgba(181, 151, 96, 0.28);
+	color: #fff;
+	padding: 0 0.1em;
+	border-radius: 3px;
+}
+.pv-palette-head {
+	padding: 0.6rem 0.8rem 0.25rem;
+	font-size: 0.66rem;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--pv-brass);
+}
+.pv-hit {
+	animation: pv-hit 2.2s ease-out;
+	border-radius: 6px;
+}
+@keyframes pv-hit {
+	0%, 35% { box-shadow: 0 0 0 3px var(--pv-brass), 0 0 24px rgba(181, 151, 96, 0.45); background-color: rgba(181, 151, 96, 0.12); }
+	100%    { box-shadow: 0 0 0 3px transparent; background-color: transparent; }
+}
+/* Search button: icon-only below lg so it fits next to the hamburger */
+@media (max-width: 991.98px) {
+	.pv-k-hint { margin-left: auto; margin-right: 0.6rem; padding: 0.45rem 0.65rem; }
+	.pv-k-hint .pv-k-text, .pv-k-hint kbd { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.pv-hit { animation: none; outline: 3px solid var(--pv-brass); }
+	.pv-skip { transition: none; }
+}
+
+/* Keep keyboard-focused covers clear of the edge fades */
+.pv-rail > .bookshelf-scroll,
+.pv-rail > .filmshelf-scroll {
+	scroll-padding-inline: 48px;
+}
+
+/* ===== Media viewer (Interests tiles) — gallery + muted video ===== */
+.media-viewer {
+	position: fixed;
+	inset: 0;
+	z-index: 100001;
+	background: rgba(5, 5, 15, 0.94);
+	-webkit-backdrop-filter: blur(8px);
+	backdrop-filter: blur(8px);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 1rem;
+	opacity: 0;
+	transition: opacity 0.25s ease;
+}
+.media-viewer[hidden] { display: none; }
+.media-viewer.open { opacity: 1; }
+.mv-panel {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.6rem;
+	width: 100%;
+	max-width: 1100px;
+	max-height: 100%;
+}
+.mv-toolbar {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	width: 100%;
+}
+.mv-title {
+	margin: 0;
+	font-size: 1.1rem;
+	letter-spacing: 0.04em;
+	color: #f3ead8;
+	/* No text-transform: Chrome exposes uppercased text to screen readers,
+	   and some spell all-caps words letter by letter. */
+}
+.mv-counter { margin: 0; color: rgba(243, 234, 216, 0.85); font-size: 0.95rem; }
+.mv-close { margin-left: auto; }
+/* Fixed-size stage: the arrows are pinned to its edges, so they stay in the
+   same spot whatever the photo's size or orientation. */
+.mv-stage {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: calc(100vh - 12rem);
+	min-height: 0;
+}
+.mv-nav {
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	z-index: 1;
+}
+.mv-prev { left: 0; }
+.mv-next { right: 0; }
+.mv-img, .mv-video {
+	display: block;
+	max-width: calc(100% - 8rem);
+	max-height: 100%;
+	width: auto;
+	height: auto;
+	border-radius: 10px;
+	box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+	background: #000;
+}
+.mv-img[hidden], .mv-video[hidden], .mv-btn[hidden] { display: none !important; }
+/* The panel is centred, so taking the video controls out of the layout on
+   photos would shift the stage (and the arrows) by half their height when
+   moving between a video and a photo. Keep their space; just hide them —
+   visibility:hidden also removes them from Tab order and screen readers. */
+.mv-controls[hidden] { display: flex !important; visibility: hidden; }
+/* Visually hidden unless the media failed to load (screen readers always get it). */
+.media-viewer:not(.mv--failed) .mv-caption {
+	position: absolute !important;
+	width: 1px; height: 1px;
+	margin: -1px; padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+.mv-caption {
+	margin: 0;
+	max-width: 70ch;
+	text-align: center;
+	color: rgba(243, 234, 216, 0.9);
+	font-size: 0.95rem;
+}
+.mv-controls { display: flex; gap: 0.75rem; }
+.mv-btn {
+	flex: none;
+	min-width: 44px;
+	min-height: 44px;
+	border-radius: 999px;
+	border: 1px solid rgba(255, 255, 255, 0.35);
+	background: rgba(10, 10, 35, 0.75);
+	color: #fff;
+	font: inherit;
+	font-size: 1rem;
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	padding: 0 0.9rem;
+	transition: background 0.2s ease, border-color 0.2s ease;
+}
+.mv-btn:hover { background: rgba(154, 122, 62, 0.5); border-color: rgba(212, 175, 106, 0.85); }
+.mv-btn:focus-visible {
+	outline: 3px solid #f2c94c !important;
+	outline-offset: 3px;
+}
+.mv-pill { padding: 0 1.2rem; }
+@media (max-width: 575.98px) {
+	.mv-img, .mv-video { max-width: 100%; max-height: 100%; }
+	.mv-stage { height: calc(100vh - 14rem); }
+	.mv-nav { top: auto; bottom: -3.4rem; transform: none; }
+	.mv-prev { left: 25%; }
+	.mv-next { right: 25%; }
+	.mv-stage { margin-bottom: 3.6rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.media-viewer { transition: none; }
+}
+
+/* ==========================================================================
+   Interest tiles — "See N more" (whole tile) + Expand (tile photo itself)
+   ========================================================================== */
+.lifestyle-img { cursor: default; }
+.lifestyle-more {
+	position: absolute; inset: 0; z-index: 2;
+	display: flex; align-items: flex-end; justify-content: flex-start;
+	padding: 0.9rem; margin: 0; border: 0; background: none;
+	font: inherit; color: #fff; cursor: pointer; text-align: left;
+}
+.lifestyle-more-pill {
+	display: inline-flex; align-items: center; gap: 0.45rem;
+	min-height: 36px; padding: 0.4rem 0.85rem;
+	border-radius: 999px; border: 1px solid rgba(242, 201, 76, 0.55);
+	background: rgba(10, 10, 35, 0.72);
+	-webkit-backdrop-filter: blur(8px) saturate(150%); backdrop-filter: blur(8px) saturate(150%);
+	color: #fff; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.02em; line-height: 1.2;
+	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+	transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+.lifestyle-more-pill i { color: #f2c94c; }
+.lifestyle-more:hover .lifestyle-more-pill,
+.lifestyle-more:focus-visible .lifestyle-more-pill {
+	background: rgba(242, 201, 76, 0.92); border-color: #f2c94c; color: #0a0a23; transform: translateY(-2px);
+}
+.lifestyle-more:hover .lifestyle-more-pill i,
+.lifestyle-more:focus-visible .lifestyle-more-pill i { color: #0a0a23; }
+.lifestyle-expand {
+	position: absolute; top: 0.6rem; right: 0.6rem; z-index: 3;
+	width: 44px; height: 44px; padding: 0; margin: 0;
+	display: flex; align-items: center; justify-content: center;
+	border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.3);
+	background: rgba(10, 10, 35, 0.72);
+	-webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+	color: #fff; font-size: 0.95rem; cursor: zoom-in;
+	transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+.lifestyle-expand:hover, .lifestyle-expand:focus-visible {
+	background: rgba(242, 201, 76, 0.92); border-color: #f2c94c; color: #0a0a23; transform: scale(1.06);
+}
+.lifestyle-more:focus-visible, .lifestyle-expand:focus-visible { outline: 3px solid #f2c94c; outline-offset: -3px; }
+.lifestyle-expand:focus-visible { outline-offset: 2px; }
+.lifestyle-card:focus-within .lifestyle-img img { transform: scale(1.06); }
+@media (prefers-reduced-motion: reduce) {
+	.lifestyle-more-pill, .lifestyle-expand { transition: none; transform: none !important; }
+}
+
+/* ==========================================================================
+   Cursor-reactive lit edge — the gold gradient border on cards brightens
+   nearest the pointer. js/enhance.js sets --edge-x / --edge-y (px, relative
+   to the card) on pointermove; without them (touch, keyboard focus) the
+   original static gradient from styles.css is used.
+   ========================================================================== */
+/* doubled class so it outranks a.portfolio-card:hover::after */
+.edge-track.edge-track:hover::after {
+	opacity: 1;
+	background:
+		radial-gradient(var(--edge-r, 260px) circle at var(--edge-x) var(--edge-y),
+			rgba(255, 226, 150, 1) 0%,
+			rgba(232, 196, 120, 0.85) 18%,
+			rgba(181, 151, 96, 0.35) 45%,
+			rgba(154, 122, 62, 0) 75%),
+		linear-gradient(135deg,
+			rgba(154, 122, 62, 0.28) 0%,
+			rgba(154, 122, 62, 0.06) 35%,
+			rgba(207, 210, 214, 0.10) 60%,
+			rgba(154, 122, 62, 0.28) 100%);
+}
+@media (prefers-reduced-motion: reduce) {
+	.edge-track::after { transition: none; }
+}
+
+
+/* ---- Keyboard hints: <kbd>, shelf cue, shortcuts dialog, footer link ---- */
+.pv-skipbar kbd, .pv-rail-hint kbd, .pv-kbd kbd, .footer-kbd kbd {
+	display: inline-block;
+	min-width: 1.5em;
+	padding: 0.05em 0.4em;
+	border: 1px solid var(--pv-brass-dim);
+	border-bottom-width: 2px;
+	border-radius: 5px;
+	background: rgba(255, 255, 255, 0.04);
+	color: var(--pv-bone);
+	font: 600 0.78em/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+	text-align: center;
+	box-shadow: none;
+}
+/* Shelf cue: shows only while a keyboard user is inside that shelf. */
+.pv-rail-hint {
+	position: absolute;
+	top: -2.1rem;
+	right: 0;
+	z-index: 6;
+	display: flex;
+	align-items: center;
+	gap: 0.3rem;
+	padding: 0.25rem 0.6rem;
+	border-radius: 999px;
+	border: 1px solid var(--pv-brass-dim);
+	background: var(--pv-panel);
+	color: var(--pv-bone);
+	font-size: 0.78rem;
+	white-space: nowrap;
+	pointer-events: none;
+	opacity: 0;
+	transform: translateY(4px);
+	transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.pv-rail-hint-sep { color: var(--pv-brass); margin: 0 0.15rem; }
+.pv-rail:has(:focus-visible) .pv-rail-hint { opacity: 1; transform: none; }
+
+dialog.pv-kbd {
+	width: min(560px, calc(100vw - 2rem));
+	max-height: calc(100vh - 3rem);
+	padding: 1.25rem 1.5rem 1.5rem;
+	border: 1px solid var(--pv-brass-dim);
+	border-radius: 16px;
+	background: #0e1016;
+	color: var(--pv-bone);
+	box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+dialog.pv-kbd::backdrop { background: rgba(4, 5, 8, 0.72); backdrop-filter: blur(3px); }
+.pv-kbd-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.pv-kbd-head h2 { margin: 0; font-size: 1.25rem; color: #fff; letter-spacing: 0.02em; }
+.pv-kbd-close {
+	width: 44px; height: 44px;
+	border-radius: 50%;
+	border: 1px solid var(--pv-brass-dim);
+	background: transparent;
+	color: var(--pv-bone);
+	cursor: pointer;
+}
+.pv-kbd-close:hover { border-color: var(--pv-brass); color: #fff; }
+.pv-kbd-intro { margin: 0.35rem 0 1rem; color: rgba(207, 210, 214, 0.75); font-size: 0.9rem; }
+.pv-kbd-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.pv-kbd-table th, .pv-kbd-table td { padding: 0.55rem 0; border-top: 1px solid var(--pv-line); vertical-align: top; }
+.pv-kbd-table th { width: 42%; padding-right: 1rem; font-weight: 400; white-space: nowrap; }
+.pv-kbd-table td { color: rgba(207, 210, 214, 0.85); }
+
+.footer-kbd {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: rgba(221, 211, 189, 0.55);
+	font: inherit;
+	cursor: pointer;
+	transition: color 0.2s ease;
+}
+.footer-kbd:hover { color: var(--mf-brass-pale, #b59760); }
+.footer-kbd i { margin-right: 0.2rem; }
+@media (prefers-reduced-motion: reduce) {
+	.pv-skipbar, .pv-rail-hint { transition: none; }
+}

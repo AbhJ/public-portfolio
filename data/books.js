@@ -3,23 +3,18 @@
    replace this snapshot with live data the moment a fetch succeeds.
    Books filtered to non-manga authors only (manga lives in its own
    MAL-fed section). meta.avgRating includes manga to match the
-   number Goodreads shows on the profile page. */
+   number Goodreads shows on the profile page.
+   Synced from a full "My Books" export on 2026-12-03. Goodreads' PDF export
+   omits star ratings, so those are set by hand (Fastlane 5★, Naval 5★). */
 window.ABJ_BOOKS_DATA = {
-  "updated": "2026-07-04",
+  "updated": "2026-12-03-r2",
   "meta": {
-    "totalRead": 100,
-    "currentlyReading": 8,
-    "avgRating": 4.35,
-    "planToRead": 31
+    "totalRead": 102,
+    "currentlyReading": 7,
+    "avgRating": 4.37,
+    "planToRead": 32
   },
   "currentlyReading": [
-    {
-      "id": "54898389",
-      "title": "The Almanack of Naval Ravikant: A Guide to Wealth and Happiness",
-      "displayTitle": "The Almanack of Naval Ravikant",
-      "author": "Eric Jorgenson",
-      "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1598011736l/54898389.jpg"
-    },
     {
       "id": "6667514",
       "title": "The Checklist Manifesto: How to Get Things Right",
@@ -66,6 +61,24 @@ window.ABJ_BOOKS_DATA = {
     }
   ],
   "books": [
+    {
+      "id": "18872437",
+      "title": "The Millionaire Fastlane: Crack the Code to Wealth and Live Rich for a Lifetime!",
+      "displayTitle": "The Millionaire Fastlane",
+      "author": "M.J. DeMarco",
+      "image": "assets/books/millionaire-fastlane.jpg",
+      "rating": 5,
+      "ratedAt": "Mon, 30 Nov 2026 00:00:00 +0000"
+    },
+    {
+      "id": "54898389",
+      "title": "The Almanack of Naval Ravikant: A Guide to Wealth and Happiness",
+      "displayTitle": "The Almanack of Naval Ravikant",
+      "author": "Eric Jorgenson",
+      "image": "assets/books/almanack-of-naval-ravikant.jpg",
+      "rating": 5,
+      "ratedAt": "Mon, 26 Oct 2026 00:00:00 +0000"
+    },
     {
       "id": "128713713",
       "title": "Building a Non-Anxious Life",

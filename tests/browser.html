@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Portfolio — in-browser tests</title>
+<style>
+	body { font: 14px/1.5 ui-monospace, Menlo, monospace; margin: 1rem; background: #fff; color: #111; }
+	#summary { font-size: 1.2rem; font-weight: 700; margin: 0 0 0.5rem; }
+	.pass { color: #0a6b2f; } .fail { color: #b3261e; font-weight: 700; } .info { color: #555; }
+	h2 { font-size: 1rem; margin: 1rem 0 0.25rem; }
+	iframe { width: 1280px; height: 900px; border: 1px solid #ccc; margin-top: 1rem; }
+</style>
+</head>
+<body>
+<!-- Runs against the real page in a same-origin iframe, so it needs no
+     DevTools / remote debugging. Serve the repo (npm start) and open
+     http://127.0.0.1:8080/tests/browser.html . Results also land in
+     window.TEST_RESULTS for automation. -->
+<p id="summary" role="status">Running…</p>
+<div id="log"></div>
+<iframe id="site" title="Site under test"></iframe>
+<script>
+(async function () {
+	"use strict";
+	const log = document.getElementById("log"), summary = document.getElementById("summary");
+	const frame = document.getElementById("site");
+	const results = window.TEST_RESULTS = { pass: 0, fail: 0, failures: [] };
+	const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+	const line = (cls, text) => { const p = document.createElement("div"); p.className = cls; p.textContent = text; log.appendChild(p); };
+	const section = (t) => { const h = document.createElement("h2"); h.textContent = t; log.appendChild(h); };
+	const check = (name, ok, extra) => {
+		if (ok) { results.pass++; line("pass", "PASS  " + name); }
+		else { results.fail++; results.failures.push(name); line("fail", "FAIL  " + name + (extra ? "  — " + extra : "")); }
+	};
+	const until = async (fn, ms = 8000) => { const t = Date.now(); while (Date.now() - t < ms) { try { if (fn()) return true; } catch (e) {} await sleep(50); } return false; };
+
+	async function load(query) {
+		frame.src = "../index.html?test=" + Date.now() + (query || "");
+		await new Promise((r) => (frame.onload = r));
+		const w = frame.contentWindow;
+		await until(() => w.document.querySelector(".pv-theme-toggle") && w.document.querySelectorAll(".pv-rail").length >= 4, 15000);
+		// Let main.js finish filling the shelves.
+		await until(() => w.document.querySelectorAll("#filmshelf-grid > *").length > 20, 15000);
+		await sleep(400);
+		return w;
+	}
+	const key = (w, el, k, mods) => el.dispatchEvent(new w.KeyboardEvent("keydown", Object.assign({ key: k, bubbles: true, cancelable: true }, mods || {})));
+
+	// ---- colour helpers -------------------------------------------------
+	const parse = (c) => { const m = c && c.match(/rgba?\(([^)]+)\)/); if (!m) return null; const p = m[1].split(/[ ,/]+/).filter(Boolean).map(Number); return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 }; };
+	const over = (top, under) => ({ r: top.r * top.a + under.r * (1 - top.a), g: top.g * top.a + under.g * (1 - top.a), b: top.b * top.a + under.b * (1 - top.a), a: 1 });
+	const L = (c) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b); };
+	const contrast = (a, b) => { const x = L(a), y = L(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+	// Background behind an element: blend the solid backgrounds up the tree;
+	// for a gradient, return every colour stop (the text must pass on all).
+	function backgrounds(w, el) {
+		const layers = [];
+		for (let n = el; n && n.nodeType === 1; n = n.parentElement) {
+			const cs = w.getComputedStyle(n);
+			if (cs.backgroundImage && cs.backgroundImage.includes("url(") && !n.matches("body")) return null; // text over a photo: skip
+			const bg = parse(cs.backgroundColor);
+			if (cs.backgroundImage && cs.backgroundImage.includes("gradient")) {
+				const stops = (cs.backgroundImage.match(/rgba?\([^)]+\)/g) || []).map(parse).filter((s) => s && s.a > 0.5);
+				if (stops.length) { layers.push({ stops }); break; }
+			}
+			if (bg && bg.a > 0) { layers.push({ solid: bg }); if (bg.a >= 1) break; }
+		}
+		let bases = [{ r: 255, g: 255, b: 255, a: 1 }];
+		for (let i = layers.length - 1; i >= 0; i--) {
+			const ly = layers[i];
+			bases = ly.stops ? ly.stops.map((s) => over(s, bases[0])) : bases.map((b) => over(ly.solid, b));
+		}
+		return bases;
+	}
+	function contrastScan(w, scope) {
+		const d = w.document, bad = [];
+		let n = 0;
+		const walker = d.createTreeWalker(scope, NodeFilter.SHOW_TEXT);
+		const seen = new Set();
+		while (walker.nextNode()) {
+			const t = walker.currentNode;
+			if (!t.nodeValue.trim()) continue;
+			const el = t.parentElement;
+			if (!el || seen.has(el)) continue;
+			seen.add(el);
+			if (el.closest("[hidden], .sr-only, [aria-hidden='true'], #mediaViewer, #lightbox, .lightbox, .resume-modal:not(.open), .certs-modal:not(.open), #preloader, dialog:not([open]), .pv-palette:not(.pv-open), .pv-skipbar, .pv-rail-hint, .film-rating, .book-rating, .book-series-count, .lifestyle-more, .lifestyle-expand, svg, iframe, video")) continue;
+			const r = el.getBoundingClientRect();
+			if (!r.width || !r.height) continue;
+			const cs = w.getComputedStyle(el);
+			if (cs.visibility === "hidden" || +cs.opacity === 0) continue;
+			let fg = parse(cs.color);
+			if (!fg || fg.a === 0 || cs.webkitTextFillColor === "rgba(0, 0, 0, 0)") continue; // gradient-clipped heading
+			const bgs = backgrounds(w, el);
+			if (!bgs) continue;
+			const size = parseFloat(cs.fontSize), bold = +cs.fontWeight >= 700;
+			const need = size >= 24 || (bold && size >= 18.66) ? 3 : 4.5;
+			const worst = Math.min(...bgs.map((b) => contrast(over(fg, b), b)));
+			n++;
+			if (worst < need - 0.05) bad.push(`${worst.toFixed(2)}:1 < ${need} — "${t.nodeValue.trim().slice(0, 40)}" (${el.tagName.toLowerCase()}.${[...el.classList].join(".")})`);
+		}
+		return { n, bad };
+	}
+
+	try {
+		// ================= LOADING =================
+		let w = await load();
+		let d = w.document;
+		section("Loading: heavy media waits until it's needed");
+		const res = (re) => w.performance.getEntriesByType("resource").some((r) => re.test(r.name));
+		check("on page load no Apple Music player has been created yet", !d.querySelector("#music-grid .music-slot iframe"), "music-grid top=" + Math.round(d.getElementById("music-grid").getBoundingClientRect().top) + " scrollY=" + Math.round(w.scrollY) + " innerH=" + w.innerHeight);
+		check("no gallery video has been downloaded", !res(/\.mp4(\?|$)/));
+		check("full-size gallery photos are not downloaded until opened", !res(/assets\/life\/(strength|travel|riding)-(cover|\d)/));
+		check("WakaTime charts are lazy", [...d.querySelectorAll(".wakatime-card img")].every((i) => i.loading === "lazy"));
+		d.getElementById("music-grid").scrollIntoView({ behavior: "instant", block: "center" });
+		check("music players appear once the section is scrolled to", await until(() => d.querySelector("#music-grid .music-slot iframe"), 8000), "visibility=" + d.visibilityState + " top=" + Math.round(d.getElementById("music-grid").getBoundingClientRect().top) + " scrollY=" + Math.round(w.scrollY));
+		w.scrollTo(0, 0);
+
+		// ================= THEME =================
+		w.localStorage.removeItem("abj-theme");
+		w = await load(); d = w.document;
+
+		section("Theme: toggle");
+		const tg = d.querySelector(".pv-theme-toggle");
+		check("navbar has a theme toggle button", tg && tg.tagName === "BUTTON" && tg.type === "button");
+		check("toggle sits next to search in the navbar", tg && tg.previousElementSibling && tg.previousElementSibling.classList.contains("pv-k-hint"));
+		check("toggle has a fixed name 'Light theme'", tg.getAttribute("aria-label") === "Light theme");
+		const osLight = w.matchMedia("(prefers-color-scheme: light)").matches;
+		check("with no saved choice the page follows the OS (" + (osLight ? "light" : "dark") + ")", d.documentElement.dataset.theme === (osLight ? "light" : "dark"));
+		check("aria-pressed matches the current theme", tg.getAttribute("aria-pressed") === String(d.documentElement.dataset.theme === "light"));
+		check("toggle is described by the Aqua Splash note", tg.getAttribute("aria-describedby") === "themeNote" && /Aqua Splash/.test(d.getElementById("themeNote").textContent));
+		check("toggle is at least 24×24 px (WCAG 2.5.8)", tg.getBoundingClientRect().width >= 24 && tg.getBoundingClientRect().height >= 24);
+
+		w.ABJ_THEME.set("dark");
+		tg.click();
+		await sleep(100);
+		check("click → light theme", d.documentElement.dataset.theme === "light");
+		check("aria-pressed becomes true", tg.getAttribute("aria-pressed") === "true");
+		check("icon switches to a moon", !!tg.querySelector(".fa-moon, [data-icon='moon']"));
+		check("choice is saved", w.localStorage.getItem("abj-theme") === "light");
+		check("browser theme-color follows (sea mist)", d.querySelector('meta[name="theme-color"]').content === "#f3faf9");
+		const toastText = (d.querySelector(".pv-toast") || {}).textContent || "";
+		check("toast announces Aqua Splash, Pantone's Color of the Year 2027", /Aqua Splash/.test(toastText) && /Pantone/.test(toastText) && /2027/.test(toastText), toastText);
+		check("toast is a live region", (() => { const t = d.querySelector(".pv-toast"); return t && (t.getAttribute("role") === "status" || t.getAttribute("aria-live")); })());
+		const fbtn = d.querySelector("[data-theme-toggle]");
+		check("footer button now offers the dark theme", fbtn && /dark/.test(fbtn.textContent));
+		check("Enter/Space work: it's a native button", fbtn.tagName === "BUTTON");
+		fbtn.click(); await sleep(50);
+		check("footer button switches back to dark", d.documentElement.dataset.theme === "dark" && tg.getAttribute("aria-pressed") === "false");
+		check("…and saves that", w.localStorage.getItem("abj-theme") === "dark");
+		const darkToast = [...d.querySelectorAll(".pv-toast")].map((t) => t.textContent).join(" ");
+		check("switching to dark announces 'a night under the stars'", /Dark theme on: a night under the stars/.test(darkToast), darkToast);
+		check("footer button now offers the light theme", /light/.test(fbtn.textContent));
+
+		section("Theme: persistence");
+		w.localStorage.setItem("abj-theme", "light");
+		w = await load(); d = w.document;
+		check("saved light theme is applied on reload", d.documentElement.dataset.theme === "light");
+		check("applied before first paint (set by the inline <head> script)", [...d.head.querySelectorAll("script:not([src])")].some((s) => /abj-theme/.test(s.textContent)));
+		check("page background is sea mist in light", w.getComputedStyle(d.body).backgroundColor === "rgb(243, 250, 249)");
+		check("navbar is light", L(parse(w.getComputedStyle(d.getElementById("mainNav")).backgroundColor)) > 0.8);
+		check("Aqua Splash token resolves", w.getComputedStyle(d.documentElement).getPropertyValue("--ls-aqua").trim() === "#5cc6c4");
+		check("dark-theme tokens are re-pointed (--primary = lagoon)", w.getComputedStyle(d.documentElement).getPropertyValue("--primary").trim() !== "#5a7891");
+		for (const id of ["lc-heatmap-wrap", "gh-heatmap-wrap"]) {
+			const el = d.getElementById(id);
+			check(`#${id} card is light`, el && L(parse(w.getComputedStyle(el).backgroundColor)) > 0.8);
+		}
+		const wk = [...d.querySelectorAll(".wakatime-card img")];
+		check(`all ${wk.length} WakaTime charts are shown un-inverted (light) in light mode`, wk.length === 4 && wk.every((i) => w.getComputedStyle(i).filter === "none"));
+		check("WakaTime chart backgrounds are white in light mode", wk.every((i) => w.getComputedStyle(i).backgroundColor === "rgb(255, 255, 255)"));
+		const lbProbe = d.createElement("img"); lbProbe.className = "lightbox-img lightbox-img--wakatime"; d.body.appendChild(lbProbe);
+		check("zoomed WakaTime chart (lightbox) is light too", w.getComputedStyle(lbProbe).filter === "none");
+		lbProbe.remove();
+		check("heatmap activity levels keep their colour (only empty cells are muted)", (() => {
+			const lit = d.querySelector(".hm-lc-4, .hm-lc-3, .hm-l-4, .hm-l-3");
+			if (!lit) return true;
+			const c = parse(w.getComputedStyle(lit).backgroundColor);
+			return c && Math.max(c.r, c.g, c.b) - Math.min(c.r, c.g, c.b) > 60;
+		})());
+
+		section("Theme: contrast (light, every visible text node)");
+		for (const id of ["mainNav", "page-top"]) void id;
+		const sections = ["mainNav", ...[...d.querySelectorAll("header.masthead, main section[id], footer")].map((s) => s.id || s.tagName.toLowerCase())];
+		let total = 0, allBad = [];
+		for (const s of d.querySelectorAll("#mainNav, header.masthead, main section, footer")) {
+			s.scrollIntoView(); await sleep(250); // let AOS reveal it
+			const { n, bad } = contrastScan(w, s);
+			total += n; allBad = allBad.concat(bad.map((b) => (s.id || s.className.split(" ")[0]) + ": " + b));
+		}
+		check(`all ${total} text elements meet WCAG AA contrast in light mode`, total > 100 && allBad.length === 0, allBad.slice(0, 15).join("\n        ") + (allBad.length > 15 ? `\n        …and ${allBad.length - 15} more` : ""));
+		check("no section heading uses the dark theme's white gradient", [...d.querySelectorAll(".page-section-heading")].every((h) => !/255, 255, 255/.test(w.getComputedStyle(h).backgroundImage)));
+		check("focus ring is lagoon, not brass", w.getComputedStyle(d.documentElement).getPropertyValue("--pv-brass").trim().length > 0 && !/b59760/i.test(w.getComputedStyle(d.documentElement).getPropertyValue("--pv-brass")));
+
+		section("Theme: expanded photos are light too");
+		w.ABJ_MEDIA.open("travel");
+		await sleep(150);
+		const mv = d.getElementById("mediaViewer");
+		check("photo viewer backdrop is light (sea mist) in light mode", L(parse(w.getComputedStyle(mv).backgroundColor) || { r: 0, g: 0, b: 0 }) > 0.8, w.getComputedStyle(mv).backgroundColor);
+		const ink = (el) => contrast(parse(w.getComputedStyle(el).color), { r: 243, g: 250, b: 249 });
+		check("viewer title and counter are dark ink, ≥ 4.5:1", ink(d.querySelector(".mv-title")) >= 4.5 && ink(d.querySelector(".mv-counter")) >= 4.5);
+		const mb = d.querySelector(".mv-close");
+		check("viewer buttons are white with dark icons (≥ 4.5:1)", L(parse(w.getComputedStyle(mb).backgroundColor)) > 0.9 && contrast(parse(w.getComputedStyle(mb).color), { r: 255, g: 255, b: 255 }) >= 4.5);
+		w.ABJ_MEDIA.close(); await sleep(100);
+		const heroEl = d.getElementById("heroImg");
+		heroEl.click(); await sleep(400);
+		const lb = d.querySelector(".lightbox");
+		check("zoomed hero opens on a light backdrop", lb && lb.classList.contains("open") && L(parse(w.getComputedStyle(lb).backgroundColor)) > 0.8, lb && w.getComputedStyle(lb).backgroundColor);
+		check("zoomed hero is the light-theme photo", lb && /abj-hero-2026-light\.jpg/.test((lb.querySelector("img") || {}).src || ""));
+		const lbc = lb && lb.querySelector(".lightbox-close");
+		check("lightbox close button is white with a dark icon", lbc && L(parse(w.getComputedStyle(lbc).backgroundColor)) > 0.9 && contrast(parse(w.getComputedStyle(lbc).color), { r: 255, g: 255, b: 255 }) >= 4.5);
+		if (lbc) lbc.click(); await sleep(300);
+
+		section("Theme: hero photo per theme");
+		const heroLoads = () => w.performance.getEntriesByType("resource").filter((r) => /abj-hero-2026(-light)?\.jpg/.test(r.name)).map((r) => r.name.split("/").pop());
+		check("light theme shows the boat photo", /abj-hero-2026-light\.jpg/.test(heroEl.currentSrc) && heroEl.naturalWidth === 1100);
+		check("only the light hero was downloaded on a light page load", heroLoads().every((n) => /-light/.test(n)), heroLoads().join(", "));
+		w.ABJ_THEME.set("dark"); await sleep(50);
+		check("switching to dark swaps in the night photo", /abj-hero-2026\.jpg/.test(heroEl.getAttribute("src")) && /abj-hero-2026\.jpg/.test(heroEl.getAttribute("data-lightbox-src")));
+		await until(() => heroEl.complete && heroEl.naturalWidth > 0, 5000);
+		check("night photo loads after the switch", heroEl.naturalWidth === 1100);
+		w.ABJ_THEME.set("light"); await sleep(50);
+		check("switching back restores the boat photo (and its zoom)", /-light\.jpg/.test(heroEl.getAttribute("src")) && /-light\.jpg/.test(heroEl.getAttribute("data-lightbox-src")));
+
+		section("Theme: things that stay dark");
+		const rating = d.querySelector(".film-rating, .book-rating");
+		check("rating badges on covers stay dark (they sit on artwork)", !rating || L(over(parse(w.getComputedStyle(rating).backgroundImage.match(/rgba?\([^)]+\)/)[0]), { r: 255, g: 255, b: 255, a: 1 })) < 0.1);
+
+		section("Theme: note on the site");
+		const note = d.getElementById("themeNote");
+		check("footer note is visible", note && note.getBoundingClientRect().height > 0);
+		check("light: footer note names Aqua Splash, Pantone's Color of the Year 2027", /Aqua Splash/.test(note.innerText) && /Pantone/.test(note.innerText) && /Color of the Year 2027/.test(note.innerText), note.innerText);
+		check("light: the night-sky line is hidden (from screen readers too)", !/night under the stars/.test(note.innerText) && w.getComputedStyle(note.querySelector(".ftn-dark")).display === "none");
+		w.ABJ_THEME.set("dark"); await sleep(50);
+		check("note is also visible in the dark theme", note.getBoundingClientRect().height > 0 && w.getComputedStyle(note).visibility !== "hidden");
+		check("dark: note says the dark theme is a night under the stars", /The dark theme is a night under the stars\./.test(note.innerText) && !/Aqua Splash/.test(note.innerText), note.innerText);
+		check("dark: the swatch is a starry night sky", /radial-gradient/.test(w.getComputedStyle(note.querySelector(".pv-swatch--night")).backgroundImage) && note.querySelector(".pv-swatch--night").getBoundingClientRect().width > 0);
+		check("dark: navbar toggle hint names Aqua Splash for the switch to light", /Aqua Splash/.test(d.querySelector(".pv-theme-toggle").title));
+		w.ABJ_THEME.set("light"); await sleep(50);
+		check("light: navbar toggle hint mentions the night sky for the switch to dark", /night under the stars/.test(d.querySelector(".pv-theme-toggle").title));
+		w.ABJ_THEME.set("dark"); await sleep(50);
+		check("dark theme still inverts the WakaTime charts", /invert/.test(w.getComputedStyle(d.querySelector(".wakatime-card img")).filter));
+		w.localStorage.removeItem("abj-theme");
+
+		// ================= KEYBOARD =================
+		w = await load(); d = w.document;
+		// focusin only fires when the frame's document has system focus. A
+		// backgrounded tab can't get it, so the harness sends focusin itself.
+		frame.focus(); w.focus();
+		const focusIn = (el) => { el.focus(); if (!d.hasFocus()) el.dispatchEvent(new w.FocusEvent("focusin", { bubbles: true, relatedTarget: null })); };
+		section("Keyboard: shelves are one Tab stop each");
+		const rails = [...d.querySelectorAll(".pv-rail")];
+		check("4 shelves (books, films, manga, anime)", rails.length === 4);
+		for (const rail of rails) {
+			const name = rail.getAttribute("aria-label");
+			const sc = rail.querySelector(".bookshelf-scroll, .filmshelf-scroll");
+			const cards = [...sc.querySelectorAll(":scope > a, :scope > button, :scope > * > a")].filter((c) => sc.contains(c));
+			const stops = [...rail.querySelectorAll("a, button")].filter((e) => e.tabIndex >= 0);
+			check(`${name}: region with a short name`, rail.getAttribute("role") === "region" && /^(Books|Films|Manga|Anime) shelf$/.test(name));
+			check(`${name}: exactly one Tab stop (of ${cards.length} titles)`, stops.length === 1 && cards.length > 1);
+			check(`${name}: the Tab stop is the first title`, stops[0] === cards[0]);
+			check(`${name}: scroll buttons are out of the Tab order`, [...rail.querySelectorAll(".pv-rail-btn")].every((b) => b.tabIndex === -1));
+			focusIn(cards[0]);
+			check(`${name}: entering announces the help text`, cards[0].getAttribute("aria-describedby") === "pvShelfHelp");
+			key(w, cards[0], "ArrowRight");
+			check(`${name}: → moves to title 2`, d.activeElement === cards[1]);
+			check(`${name}: help text is only read once per visit`, !cards[1].hasAttribute("aria-describedby") && !cards[0].hasAttribute("aria-describedby"));
+			check(`${name}: Tab stop moves with focus`, cards[1].tabIndex === 0 && cards[0].tabIndex === -1);
+			key(w, cards[1], "ArrowLeft");
+			check(`${name}: ← moves back`, d.activeElement === cards[0]);
+			key(w, cards[0], "ArrowLeft");
+			check(`${name}: ← on the first title stays put`, d.activeElement === cards[0]);
+			key(w, cards[0], "End");
+			check(`${name}: End → last title`, d.activeElement === cards[cards.length - 1]);
+			key(w, d.activeElement, "ArrowRight");
+			check(`${name}: → on the last title stays put`, d.activeElement === cards[cards.length - 1]);
+			key(w, d.activeElement, "Home");
+			check(`${name}: Home → first title`, d.activeElement === cards[0]);
+			const ev = new w.KeyboardEvent("keydown", { key: "ArrowRight", altKey: true, bubbles: true, cancelable: true });
+			cards[0].dispatchEvent(ev);
+			check(`${name}: Alt+→ is left to the browser`, d.activeElement === cards[0] && !ev.defaultPrevented);
+			key(w, cards[0], "ArrowRight"); key(w, cards[1], "ArrowRight");
+			d.body.focus(); cards[0].blur();
+			check(`${name}: shelf remembers the last title (roving)`, cards[2].tabIndex === 0 && stops.length === 1);
+			check(`${name}: every title is still reachable (all are links/buttons)`, cards.every((c) => c.matches("a[href], button")));
+			check(`${name}: hint chip is decorative and says how to leave`, (() => { const h = rail.querySelector(".pv-rail-hint"); return h && h.getAttribute("aria-hidden") === "true" && /Tab/.test(h.textContent) && /next section/.test(h.textContent); })());
+		}
+		const help = d.getElementById("pvShelfHelp");
+		check("help text exists once, is screen-reader only", help && d.querySelectorAll("#pvShelfHelp").length === 1 && help.classList.contains("sr-only"));
+		check("no visible per-shelf skip links", ![...d.querySelectorAll("a, button")].some((e) => /skip .*shelf/i.test(e.textContent)));
+
+		section("Keyboard: Tab order passes shelves in one step each");
+		const tabbables = [...d.querySelectorAll("a[href], button, [tabindex]")].filter((e) => e.tabIndex >= 0 && !e.disabled && !e.closest("[hidden], dialog:not([open]), [inert]") && e.getClientRects().length);
+		const inShelves = tabbables.filter((e) => e.closest(".pv-rail"));
+		check("the whole page has only 4 Tab stops inside shelves", inShelves.length === 4, inShelves.length + " stops");
+
+		section("Keyboard: skip bar (first Tab)");
+		const bar = d.querySelector(".pv-skipbar");
+		check("skip bar is the first thing in <body> you can Tab to", (() => { const first = [...d.body.querySelectorAll("a[href], button")].find((e) => e.tabIndex >= 0 && e.getClientRects().length); return first && bar.contains(first); })());
+		check("contains Skip to content, Keyboard shortcuts and the note", /Skip to content/.test(bar.textContent) && bar.querySelector("[data-kbd-help]") && /fully keyboard accessible/.test(bar.textContent) && /press Tab/.test(bar.textContent));
+		check("hidden off-screen until focused", bar.getBoundingClientRect().bottom <= 0);
+		bar.querySelector(".pv-skip").focus(); await sleep(250);
+		if (d.hasFocus()) check("slides in when focused", bar.getBoundingClientRect().top >= 0);
+		else check("slides in when focused (rule check: frame has no system focus)", [...d.styleSheets].some((s) => { try { return [...s.cssRules].some((r) => /\.pv-skipbar:focus-within/.test(r.selectorText || "") && /none/.test(r.style.transform)); } catch (e) { return false; } }));
+		check("skip link is described by the keyboard note", bar.querySelector(".pv-skip").getAttribute("aria-describedby") === "pvKbdNote");
+		check("shortcuts button advertises '?' (aria-keyshortcuts)", bar.querySelector("[data-kbd-help]").getAttribute("aria-keyshortcuts") === "?");
+		d.activeElement.blur();
+
+		section("Keyboard: shortcuts dialog");
+		const dlg = d.querySelector("dialog.pv-kbd");
+		check("dialog exists, closed by default", dlg && !dlg.open);
+		const opener = d.querySelector("#skills .skill-badge") || d.body;
+		opener.focus();
+		key(w, d.activeElement, "?");
+		await sleep(50);
+		check("'?' opens it", dlg.open);
+		check("it is modal (page behind is inert)", dlg.matches(":modal"));
+		check("named by its heading", d.getElementById(dlg.getAttribute("aria-labelledby")).textContent === "Keyboard shortcuts");
+		check("focus goes to Close", d.activeElement === dlg.querySelector(".pv-kbd-close"));
+		check("Close has a name", /Close/.test(dlg.querySelector(".pv-kbd-close").getAttribute("aria-label")));
+		check("lists Tab, Enter, shelf arrows, Home/End, leaving a shelf, search, Esc and ?", ["Tab", "Enter", "Home", "End", "Esc", "?"].every((k) => dlg.textContent.includes(k)) && /shelf/.test(dlg.textContent) && /next section/.test(dlg.textContent) && /Search/.test(dlg.textContent));
+		check("table rows have row headers", dlg.querySelectorAll("tbody th[scope='row']").length === dlg.querySelectorAll("tbody tr").length);
+		key(w, d.body, "/");
+		check("'/' does not open search on top of it", !d.querySelector(".pv-palette.pv-open"));
+		key(w, d.body, "k", { metaKey: true }); key(w, d.body, "k", { ctrlKey: true });
+		check("⌘K / Ctrl+K do not open search on top of it", !d.querySelector(".pv-palette.pv-open"));
+		dlg.querySelector(".pv-kbd-close").click();
+		await sleep(50);
+		check("Close closes it", !dlg.open);
+		check("focus returns to where it was", d.activeElement === opener || opener === d.body);
+		d.querySelector(".footer-kbd").click(); await sleep(50);
+		check("footer button opens it too", dlg.open);
+		dlg.dispatchEvent(new w.MouseEvent("click", { bubbles: true })); await sleep(50);
+		check("clicking the backdrop closes it", !dlg.open);
+		const input = d.createElement("input"); d.body.appendChild(input); input.focus();
+		key(w, input, "?");
+		check("'?' while typing in a field does nothing", !dlg.open);
+		input.remove();
+		w.ABJ_MEDIA.open("strength"); await sleep(50);
+		key(w, d.body, "?");
+		check("'?' does nothing while the photo viewer is open", !dlg.open);
+		w.ABJ_MEDIA.close();
+		check("footer keyboard button has a full name", d.querySelector(".footer-kbd").getAttribute("aria-label") === "This site is fully keyboard accessible. Show keyboard shortcuts");
+
+		section("Photo viewer: controls don't jump between photos and videos");
+		const rect = (sel) => { const r = d.querySelector(sel).getBoundingClientRect(); return [r.left, r.top, r.width, r.height].map(Math.round).join(","); };
+		for (const g of ["travel", "riding", "strength"]) {
+			const items = w.ABJ_MEDIA.galleries[g].items;
+			w.ABJ_MEDIA.open(g, null, 0); await sleep(150);
+			const seen = { prev: new Set(), next: new Set(), close: new Set(), stage: new Set() };
+			let kinds = new Set(), ctlOk = true;
+			for (let i = 0; i < items.length; i++) {
+				await sleep(120);
+				const isVid = !!items[i].video; kinds.add(isVid ? "video" : "photo");
+				seen.prev.add(rect(".mv-prev")); seen.next.add(rect(".mv-next")); seen.close.add(rect(".mv-close")); seen.stage.add(rect(".mv-stage"));
+				const ctl = d.querySelector(".mv-controls"), cs = w.getComputedStyle(ctl);
+				// On photos the Pause/Unmute row keeps its space but is invisible and unfocusable.
+				if (!isVid && !(ctl.hidden && cs.visibility === "hidden" && ctl.getBoundingClientRect().height > 0)) ctlOk = false;
+				if (isVid && !(cs.visibility === "visible")) ctlOk = false;
+				key(w, d.activeElement || d.body, "ArrowRight");
+			}
+			const label = `${g} (${[...kinds].join(" + ")}, ${items.length} items)`;
+			check(`${label}: Previous arrow stays in one place`, seen.prev.size === 1, [...seen.prev].join(" | "));
+			check(`${label}: Next arrow stays in one place`, seen.next.size === 1, [...seen.next].join(" | "));
+			check(`${label}: Close button stays in one place`, seen.close.size === 1, [...seen.close].join(" | "));
+			check(`${label}: media stage keeps the same box`, seen.stage.size === 1, [...seen.stage].join(" | "));
+			check(`${label}: video controls show only on the video, their space is kept on photos`, ctlOk);
+			w.ABJ_MEDIA.close(); await sleep(100);
+		}
+		w.ABJ_MEDIA.open("travel", null, 0); await sleep(150);
+		check("hidden video controls are not Tab stops on a photo", (() => { const b = d.querySelector(".mv-play"); return w.getComputedStyle(b).visibility === "hidden"; })());
+		w.ABJ_MEDIA.close(); await sleep(100);
+		for (const [key, at, name, dims] of [["travel", 5, "waterfall", "720x1280"], ["riding", 1, "ride", "1280x720"]]) {
+			w.ABJ_MEDIA.open(key, null, at);
+			const v = d.getElementById("mvVideo");
+			const ok = await until(() => v.currentTime > 0.5 && v.videoWidth > 0, 10000);
+			check(`${name} video decodes and plays in this browser (${dims})`, ok && v.videoWidth + "x" + v.videoHeight === dims && !v.error, "t=" + v.currentTime.toFixed(2) + " " + v.videoWidth + "x" + v.videoHeight + " rs=" + v.readyState);
+			w.ABJ_MEDIA.close(); await sleep(100);
+			check(`${name} video stops when the viewer closes`, v.paused);
+		}
+
+		section("Skills");
+		const badges = [...d.querySelectorAll("#skills .skill-badge")].map((b) => b.textContent.trim());
+		check("first card is 'Agentic Engineering & AI Tools'", badges[0] === "Agentic Engineering & AI Tools", badges[0]);
+		check("it is first in reading and Tab order too", d.querySelector("#skills .skill-grid > :first-child .skill-badge").textContent.trim() === "Agentic Engineering & AI Tools");
+	} catch (e) {
+		check("suite ran without throwing", false, e && e.stack || String(e));
+	}
+	summary.textContent = `${results.pass} passed, ${results.fail} failed`;
+	summary.className = results.fail ? "fail" : "pass";
+	document.title = (results.fail ? "FAIL " : "PASS ") + summary.textContent;
+	results.done = true;
+})();
+</script>
+</body>
+</html>

@@ -2309,7 +2309,25 @@ AOS.init({
 	// This is what was causing "Fire Burning — Sean Kingston" to show as
 	// blank: that track is unembeddable from some storefronts and the iframe
 	// never finished loading.
+	// Apple Music players are heavy (each is a full web app), so build them
+	// only once the section is within 2500px of the viewport. That is about
+	// where browsers start their own lazy iframes, so the no-JS fallback
+	// embeds are replaced before they load. If render() is called again
+	// (cached → live) before then, the latest pool wins.
+	var pending = null, near = !("IntersectionObserver" in window);
+	if (!near) {
+		var io = new IntersectionObserver(function (entries) {
+			if (!entries.some(function (e) { return e.isIntersecting; })) return;
+			near = true; io.disconnect();
+			if (pending) { var p = pending; pending = null; renderNow(p[0], p[1]); }
+		}, { rootMargin: "2500px 0px" });
+		io.observe(grid);
+	}
 	function render(pool, count) {
+		if (near) renderNow(pool, count);
+		else pending = [pool, count];
+	}
+	function renderNow(pool, count) {
 		if (!pool || !pool.length) return;
 		// Used + queue: first `count` tracks are visible; the rest are kept
 		// as a swap pool for any failed iframe.
@@ -2331,6 +2349,7 @@ AOS.init({
 				'<iframe allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" ' +
 				'frameborder="0" class="apple-music-song" ' +
 				'sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" ' +
+				'title="' + escapeAttr("Apple Music player: " + label) + '" ' +
 				'src="' + escapeAttr(embed) + '" loading="eager"></iframe>' +
 				'<p class="song-label">' + escapeAttr(label) + '</p>';
 
@@ -2956,7 +2975,7 @@ AOS.init({
 	var frame = document.getElementById("resumeFrame");
 	if (!modal || !frame) return;
 	var closeBtn = modal.querySelector(".resume-modal-close");
-	var RESUME_URL = "assets/resume-abhj.pdf";
+	var RESUME_URL = "assets/resume-abhj.pdf?v=20261202";
 
 	function open() {
 		// Only set src the first time — keeps the modal snappy on re-open

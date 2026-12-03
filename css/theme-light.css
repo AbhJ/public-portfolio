@@ -1,0 +1,523 @@
+/* ==========================================================================
+   LIGHT THEME — "Aqua Splash"
+   Built around Pantone's Color of the Year 2027, Aqua Splash, with a small
+   coastal palette around it: sea-mist paper, sea-glass and sand surfaces, a
+   deep-lagoon ink for text, and a coral accent as the warm complement.
+
+   Active when <html data-theme="light"> (set by the inline script in <head>
+   before first paint, from the visitor's choice or their OS setting).
+   Loaded after styles.css + enhance.css; it only overrides colours, never
+   layout. !important is used because the dark theme already uses it in many
+   places and this layer has to win over all of them.
+
+   Contrast (WCAG 2.2, checked by tests/theme.test.mjs):
+     body text  --ls-ink   on --ls-bg / --ls-surface  ≥ 7:1   (AAA)
+     muted text --ls-ink-2 / --ls-ink-3                ≥ 4.5:1 (AA)
+     links      --ls-aqua-deep                         ≥ 4.5:1 (AA)
+     focus ring --ls-aqua-deep vs background           ≥ 3:1   (2.4.11)
+   The pure Aqua Splash tone is used for fills, rules and glows, never for
+   small text, because a light aqua can't reach 4.5:1 on a light background.
+   ========================================================================== */
+
+html[data-theme="light"] {
+	color-scheme: light;
+
+	--ls-aqua:        #5cc6c4;   /* Aqua Splash (Pantone 2027 Color of the Year) */
+	--ls-aqua-soft:   rgba(92, 198, 196, 0.18);
+	--ls-aqua-line:   rgba(92, 198, 196, 0.55);
+	--ls-aqua-deep:   #0b6668;   /* lagoon: links, icons, accents on light */
+	--ls-aqua-ink:    #084c4e;   /* hover / pressed */
+	--ls-coral:       #f28b74;   /* warm complement (decorative) */
+	--ls-coral-deep:  #a8402a;   /* coral when it has to be text */
+	--ls-sand:        #f6ecdf;
+	--ls-seaglass:    #d3eee9;
+
+	--ls-bg:          #f3faf9;   /* sea mist */
+	--ls-bg-2:        #e9f5f3;
+	--ls-surface:     #ffffff;
+	--ls-ink:         #0f2a2c;   /* deep lagoon ink */
+	--ls-ink-2:       #36575a;
+	--ls-ink-3:       #4d6a6d;
+	--ls-line:        rgba(15, 42, 44, 0.12);
+	--ls-line-2:      rgba(15, 42, 44, 0.2);
+	--ls-shadow:      0 10px 30px rgba(15, 42, 44, 0.08);
+	--ls-shadow-hi:   0 18px 44px rgba(11, 102, 104, 0.16);
+
+	/* Re-point the dark theme's own tokens so everything that uses them
+	   follows automatically. */
+	--primary: var(--ls-aqua-deep);
+	--secondary: var(--ls-bg-2);
+	--dark: var(--ls-ink);
+	--mf-bone: var(--ls-ink-2);
+	--mf-bone-bright: var(--ls-ink);
+	--mf-steel: var(--ls-aqua-deep);
+	--mf-brass: var(--ls-aqua-deep);
+	--mf-brass-pale: var(--ls-aqua-deep);
+	--mf-filament: var(--ls-aqua-line);
+	--at-ink: var(--ls-surface);
+	--at-vellum: var(--ls-ink);
+	--at-brass-1: var(--ls-aqua-deep);
+	--at-brass-2: var(--ls-aqua-deep);
+	--at-brass-3: var(--ls-aqua-ink);
+	--at-blood: var(--ls-coral-deep);
+	--pv-brass: var(--ls-aqua-deep);
+	--pv-brass-dim: var(--ls-aqua-line);
+	--pv-ink: #ffffff;
+	--pv-panel: rgba(255, 255, 255, 0.96);
+	--pv-line: var(--ls-line);
+	--pv-bone: var(--ls-ink);
+}
+
+/* ---- Page ---------------------------------------------------------------- */
+html[data-theme="light"] body { background-color: var(--ls-bg) !important; color: var(--ls-ink) !important; }
+html[data-theme="light"] body::before { opacity: 0 !important; }
+html[data-theme="light"] body::after { opacity: 0.18 !important; mix-blend-mode: multiply; }
+html[data-theme="light"]::after,
+html[data-theme="light"] .ios-safe-area-cap { background: var(--ls-bg) !important; }
+html[data-theme="light"] ::selection { background: var(--ls-aqua); color: var(--ls-ink); }
+html[data-theme="light"] a { color: var(--ls-aqua-deep); }
+html[data-theme="light"] a:hover { color: var(--ls-aqua-ink); }
+html[data-theme="light"] .text-white { color: var(--ls-ink) !important; }
+html[data-theme="light"] .text-muted { color: var(--ls-ink-3) !important; }
+html[data-theme="light"] :focus-visible { outline-color: var(--ls-aqua-deep) !important; }
+
+html[data-theme="light"] #preloader { background: var(--ls-bg) !important; }
+html[data-theme="light"] .preloader-text { color: var(--ls-ink-2) !important; }
+html[data-theme="light"] .preloader-spinner { border-color: var(--ls-aqua-soft) !important; border-top-color: var(--ls-aqua-deep) !important; }
+
+/* Scrollbars */
+html[data-theme="light"] * { scrollbar-color: var(--ls-aqua-line) transparent; }
+html[data-theme="light"] *::-webkit-scrollbar-thumb,
+html[data-theme="light"] .bookshelf-scroll::-webkit-scrollbar-thumb,
+html[data-theme="light"] .filmshelf-scroll::-webkit-scrollbar-thumb,
+html[data-theme="light"] .hm-scroll::-webkit-scrollbar-thumb { background: var(--ls-aqua-line) !important; }
+
+/* ---- Navbar ---------------------------------------------------------------- */
+html[data-theme="light"] #mainNav,
+html[data-theme="light"] #mainNav::before {
+	background: rgba(243, 250, 249, 0.94) !important;
+	box-shadow: 0 1px 0 var(--ls-line), 0 6px 20px rgba(15, 42, 44, 0.06) !important;
+}
+html[data-theme="light"] #mainNav .navbar-brand { color: var(--ls-ink) !important; }
+html[data-theme="light"] #mainNav .navbar-brand:hover { color: var(--ls-aqua-deep) !important; }
+html[data-theme="light"] #mainNav .navbar-nav li.nav-item a.nav-link { color: var(--ls-ink-2) !important; }
+html[data-theme="light"] #mainNav .navbar-nav li.nav-item a.nav-link:hover,
+html[data-theme="light"] #mainNav .navbar-nav li.nav-item a.nav-link:focus,
+html[data-theme="light"] #mainNav .navbar-nav li.nav-item a.nav-link.active,
+html[data-theme="light"] #mainNav .navbar-nav li.nav-item a.nav-link--blog { color: var(--ls-aqua-deep) !important; }
+html[data-theme="light"] #mainNav .navbar-toggler { color: var(--ls-ink) !important; border-color: var(--ls-line-2) !important; background: var(--ls-surface) !important; }
+html[data-theme="light"] #mainNav .navbar-collapse { background: transparent; }
+html[data-theme="light"] .pv-k-hint,
+html[data-theme="light"] .pv-theme-toggle { background: var(--ls-surface) !important; color: var(--ls-ink-2) !important; border-color: var(--ls-line-2) !important; }
+html[data-theme="light"] .pv-k-hint:hover,
+html[data-theme="light"] .pv-theme-toggle:hover { color: var(--ls-aqua-deep) !important; border-color: var(--ls-aqua-deep) !important; }
+html[data-theme="light"] .pv-k-hint kbd { background: var(--ls-bg-2) !important; color: var(--ls-ink-2) !important; }
+
+/* ---- Section backgrounds (dark gradients → soft coastal washes) ----------- */
+html[data-theme="light"] .masthead { background: linear-gradient(160deg, #f3faf9 0%, #e3f4f1 55%, #f6ecdf 100%) !important; }
+html[data-theme="light"] #experience { background: linear-gradient(160deg, #e9f5f3 0%, #f3faf9 60%, #eef7f5 100%) !important; }
+html[data-theme="light"] #education { background: linear-gradient(160deg, #f3faf9 0%, #f8f3ea 100%) !important; }
+html[data-theme="light"] #skills { background: linear-gradient(150deg, #eaf6f4 0%, #f3faf9 100%) !important; }
+html[data-theme="light"] #portfolio { background: linear-gradient(145deg, #f3faf9 0%, #e7f4f2 100%) !important; }
+html[data-theme="light"] #codeStats { background: linear-gradient(160deg, #eef8f6 0%, #f6f1e8 100%) !important; }
+html[data-theme="light"] #beyond { background: linear-gradient(155deg, #f3faf9 0%, #e5f3f1 100%) !important; }
+/* Decorative orbs: aqua + coral instead of steel + blood. */
+html[data-theme="light"] .masthead::before,
+html[data-theme="light"] #experience::before,
+html[data-theme="light"] #education::before,
+html[data-theme="light"] #portfolio::before,
+html[data-theme="light"] #codeStats::before,
+html[data-theme="light"] #beyond::after,
+html[data-theme="light"] .masthead-content::before { background: radial-gradient(circle, rgba(92, 198, 196, 0.28), transparent 70%) !important; }
+html[data-theme="light"] #experience::after,
+html[data-theme="light"] #education::after,
+html[data-theme="light"] #skills::before,
+html[data-theme="light"] #portfolio::after,
+html[data-theme="light"] #codeStats::after,
+html[data-theme="light"] #beyond::before,
+html[data-theme="light"] .experience-orb-3 { background: radial-gradient(circle, rgba(242, 139, 116, 0.18), transparent 70%) !important; }
+html[data-theme="light"] .page-section + .page-section::before { background: linear-gradient(90deg, transparent, var(--ls-aqua-line), transparent) !important; }
+
+/* ---- Headings (gradient text) --------------------------------------------- */
+html[data-theme="light"] .page-section .page-section-heading,
+html[data-theme="light"] .masthead-heading,
+html[data-theme="light"] .hero-monogram-mark,
+html[data-theme="light"] .gh-stat-number,
+html[data-theme="light"] .chapter-eyebrow .chapter-numeral {
+	background: linear-gradient(180deg, #0f2a2c 0%, #0f3d40 55%, #0b6668 100%) !important;
+	-webkit-background-clip: text !important;
+	background-clip: text !important;
+	color: transparent !important;
+	-webkit-text-fill-color: transparent;
+}
+html[data-theme="light"] #experience .page-section-heading,
+html[data-theme="light"] #skills .page-section-heading { color: transparent !important; }
+html[data-theme="light"] .divider-custom .divider-custom-line,
+html[data-theme="light"] .page-section .divider-custom .divider-custom-line { background: linear-gradient(90deg, transparent, var(--ls-aqua), transparent) !important; }
+html[data-theme="light"] .divider-custom .divider-custom-icon,
+html[data-theme="light"] .page-section .divider-custom .divider-custom-icon,
+html[data-theme="light"] #experience .divider-custom .divider-custom-icon,
+html[data-theme="light"] #skills .divider-custom .divider-custom-icon { color: var(--ls-aqua-deep) !important; }
+html[data-theme="light"] .chapter-eyebrow,
+html[data-theme="light"] .chapter-eyebrow .chapter-bullet { color: var(--ls-aqua-deep) !important; }
+html[data-theme="light"] .chapter-eyebrow::after { background: linear-gradient(90deg, transparent, var(--ls-aqua-line), transparent) !important; }
+html[data-theme="light"] .section-overline,
+html[data-theme="light"] .section-motto,
+html[data-theme="light"] .atelier-colophon,
+html[data-theme="light"] .press-strip,
+html[data-theme="light"] .beyond-sub,
+html[data-theme="light"] .beyond-sub-dek,
+html[data-theme="light"] .song-label { color: var(--ls-ink-3) !important; }
+html[data-theme="light"] .atelier-quote { color: var(--ls-ink-2) !important; }
+html[data-theme="light"] .atelier-quote::before { background: var(--ls-bg) !important; color: var(--ls-aqua-deep) !important; }
+html[data-theme="light"] .atelier-quote cite,
+html[data-theme="light"] .atelier-colophon::before { color: var(--ls-aqua-deep) !important; }
+html[data-theme="light"] .press-strip li:not(:last-child)::after { background: var(--ls-coral) !important; box-shadow: none !important; }
+
+/* ---- Hero ----------------------------------------------------------------- */
+html[data-theme="light"] .masthead picture { border-color: var(--ls-aqua-line) !important; box-shadow: var(--ls-shadow-hi) !important; }
+html[data-theme="light"] .masthead .masthead-subheading,
+html[data-theme="light"] .masthead-subheading { color: var(--ls-ink-2) !important; }
+html[data-theme="light"] .masthead .masthead-subheading strong { color: var(--ls-aqua-deep) !important; }
+html[data-theme="light"] .hero-vitals { background: rgba(255, 255, 255, 0.75) !important; border-color: var(--ls-aqua-line) !important; }
+html[data-theme="light"] .hero-vitals li { color: var(--ls-ink-2) !important; }
+html[data-theme="light"] .hero-vitals li i { color: var(--ls-aqua-deep) !important; }
+html[data-theme="light"] .hero-vitals-sep { background: var(--ls-aqua) !important; box-shadow: none !important; }
+html[data-theme="light"] .hero-monogram-rule { background: linear-gradient(90deg, transparent, var(--ls-aqua), transparent) !important; }
+html[data-theme="light"] .forge-manifesto,
+html[data-theme="light"] .forge-manifesto-sep { color: var(--ls-aqua-deep) !important; }
+html[data-theme="light"] .forge-manifesto > span:not(.forge-manifesto-sep) { color: var(--ls-ink) !important; }
+html[data-theme="light"] .btn-outline-light,
+html[data-theme="light"] .btn-social {
+	color: var(--ls-aqua-deep) !important;
+	border-color: var(--ls-aqua-deep) !important;
+	background: var(--ls-surface) !important;
+}
+html[data-theme="light"] .btn-outline-light:hover,
+html[data-theme="light"] .btn-outline-light:focus-visible,
+html[data-theme="light"] .btn-social:hover {
+	color: #ffffff !important;
+	background: var(--ls-aqua-deep) !important;
+	border-color: var(--ls-aqua-deep) !important;
+}
+
+/* ---- Cards (shared surface) ---------------------------------------------- */
+html[data-theme="light"] .timeline-panel,
+html[data-theme="light"] .skill-badge,
+html[data-theme="light"] .portfolio-card,
+html[data-theme="light"] a.portfolio-card.portfolio-card--featured,
+html[data-theme="light"] .edu-card,
+html[data-theme="light"] .exam-card,
+html[data-theme="light"] .gh-stat-card,
+html[data-theme="light"] .gh-langs,
+html[data-theme="light"] .gh-repo-card,
+html[data-theme="light"] .hm-wrap,
+html[data-theme="light"] #gh-heatmap-wrap,
+html[data-theme="light"] #lc-heatmap-wrap,
+html[data-theme="light"] .wakatime-card,
+html[data-theme="light"] .lifestyle-card,
+html[data-theme="light"] .cert-tile-card,
+html[data-theme="light"] .cp-stat-card {
+	background: var(--ls-surface) !important;
+	border: 1px solid var(--ls-line) !important;
+	box-shadow: var(--ls-shadow) !important;
+	color: var(--ls-ink) !important;
+}
+html[data-theme="light"] .timeline-panel:hover,
+html[data-theme="light"] .skill-badge:hover,
+html[data-theme="light"] .portfolio-card:hover,
+html[data-theme="light"] .portfolio-card:focus-visible,
+html[data-theme="light"] .edu-card:hover,
+html[data-theme="light"] .exam-card:hover,
+html[data-theme="light"] .gh-stat-card:hover,
+html[data-theme="light"] .gh-repo-card:hover,
+html[data-theme="light"] .gh-repo-card:focus-visible,
+html[data-theme="light"] .lifestyle-card:hover,
+html[data-theme="light"] .cert-tile-card:hover,
+html[data-theme="light"] .wakatime-card:hover {
+	border-color: var(--ls-aqua-line) !important;
+	box-shadow: var(--ls-shadow-hi) !important;
+}
+html[data-theme="light"] .portfolio-card--featured,
+html[data-theme="light"] a.portfolio-card.portfolio-card--featured { border-color: var(--ls-aqua-line) !important; }
+html[data-theme="light"] .portfolio-card-img,
+html[data-theme="light"] .lifestyle-img,
+html[data-theme="light"] .wakatime-card img,
+html[data-theme="light"] .book-cover-wrap,
+html[data-theme="light"] .film-poster-wrap { background-color: var(--ls-bg-2) !important; }
+html[data-theme="light"] .portfolio-card-img--cf { background: #ffffff !important; }
+/* WakaTime's share SVGs are white charts; the dark theme inverts them.
+   In light, show them as published, on white (cards and the zoomed view). */
+html[data-theme="light"] .wakatime-card img,
+html[data-theme="light"] .lightbox-img.lightbox-img--wakatime { filter: none !important; background-color: #ffffff !important; }
+html[data-theme="light"] .wakatime-card.wakatime-card--error::after { color: var(--ls-ink-2) !important; }
+
+/* Card text */
+html[data-theme="light"] .timeline-panel h4,
+html[data-theme="light"] .timeline-panel ul li strong,
+html[data-theme="light"] .portfolio-card-body h5,
+html[data-theme="light"] .edu-card h5,
+html[data-theme="light"] .edu-detail strong,
+html[data-theme="light"] .exam-card-score,
+html[data-theme="light"] .lifestyle-body h5,
+html[data-theme="light"] .cert-tile-card-title,
+html[data-theme="light"] .cp-peak strong,
+html[data-theme="light"] .highlight-chip span { color: var(--ls-ink) !important; }
+html[data-theme="light"] .timeline-panel,
+html[data-theme="light"] .timeline-panel ul li,
+html[data-theme="light"] .skill-badge,
+html[data-theme="light"] .portfolio-card-body p,
+html[data-theme="light"] .edu-degree,
+html[data-theme="light"] .edu-minor,
+html[data-theme="light"] .edu-detail,
+html[data-theme="light"] .exam-card-title,
+html[data-theme="light"] .gh-langs__summary,
+html[data-theme="light"] .gh-langs__legend,
+html[data-theme="light"] .gh-repo-desc,
+html[data-theme="light"] .lifestyle-body p,
+html[data-theme="light"] .cert-tile-card-issuer { color: var(--ls-ink-2) !important; }
+html[data-theme="light"] .timeline-panel .text-muted,
+html[data-theme="light"] .timeline-panel small.text-muted,
+html[data-theme="light"] .edu-date,
+html[data-theme="light"] .exam-card-max,
+html[data-theme="light"] .exam-card-detail,
+html[data-theme="light"] .gh-stat-unit,
+html[data-theme="light"] .gh-stat-label,
+html[data-theme="light"] .gh-langs__title,
+html[data-theme="light"] .gh-langs__legend-pct,
+html[data-theme="light"] .gh-repo-footer,
+html[data-theme="light"] .gh-repo-meta,
+html[data-theme="light"] .lc-bar-labels,
+html[data-theme="light"] .lc-streak-line,
+html[data-theme="light"] .cp-peak,
+html[data-theme="light"] .cert-tile-card-date,
+html[data-theme="light"] .hm,
+html[data-theme="light"] .hm-month,
+html[data-theme="light"] .hm-days,
+html[data-theme="light"] .hm-legend,
+html[data-theme="light"] .wakatime-card.wakatime-card--error::after { color: var(--ls-ink-3) !important; }
+html[data-theme="light"] .skill-badge i,
+html[data-theme="light"] .edu-card-icon,
+html[data-theme="light"] .portfolio-card-icon,
+html[data-theme="light"] .gh-repo-icon,
+html[data-theme="light"] .gh-repo-name,
+html[data-theme="light"] .gh-repo-meta__date i,
+html[data-theme="light"] .cp-stat-card .gh-stat-label i,
+html[data-theme="light"] .cert-tile-verified,
+html[data-theme="light"] .link-amber,
+html[data-theme="light"] .book-date { color: var(--ls-aqua-deep) !important; }
+html[data-theme="light"] .edu-card-accent { background: linear-gradient(90deg, var(--ls-aqua), var(--ls-coral)) !important; }
+html[data-theme="light"] .timeline::before { background: linear-gradient(to bottom, var(--ls-aqua), var(--ls-coral)) !important; }
+html[data-theme="light"] .timeline-badge {
+	background: radial-gradient(circle at 30% 30%, #9fe0dd 0%, var(--ls-aqua) 45%, var(--ls-aqua-deep) 100%) !important;
+	box-shadow: 0 0 0 4px var(--ls-bg), 0 6px 16px rgba(11, 102, 104, 0.25) !important;
+	color: #ffffff !important;
+}
+html[data-theme="light"] .exam-card-icon { background: var(--ls-aqua-deep) !important; color: #ffffff !important; }
+html[data-theme="light"] .edu-extra-tag,
+html[data-theme="light"] .portfolio-card-tag,
+html[data-theme="light"] .gh-lang-chip,
+html[data-theme="light"] .portfolio-card-badge {
+	background: var(--ls-seaglass) !important;
+	border: 1px solid transparent !important;
+	color: var(--ls-aqua-ink) !important;
+}
+html[data-theme="light"] .highlight-chip {
+	background: var(--ls-surface) !important;
+	border: 1px solid var(--ls-aqua-line) !important;
+	box-shadow: var(--ls-shadow) !important;
+}
+html[data-theme="light"] .highlight-chip svg { color: var(--ls-aqua-deep) !important; fill: var(--ls-aqua-deep) !important; }
+html[data-theme="light"] .portfolio-card-body--link:hover,
+html[data-theme="light"] .portfolio-card-body--link:focus-visible,
+html[data-theme="light"] .zoomable-figure:hover { background: var(--ls-aqua-soft) !important; }
+html[data-theme="light"] .portfolio-card-body--link:hover h5 { color: var(--ls-aqua-deep) !important; }
+html[data-theme="light"] .pv-spot::after { background: radial-gradient(420px circle at var(--pv-x, 50%) var(--pv-y, 50%), rgba(92, 198, 196, 0.16), transparent 45%) !important; }
+
+/* ---- Code stats ------------------------------------------------------------ */
+/* LeetCode difficulty colours, darkened so the labels pass 4.5:1 on white. */
+html[data-theme="light"] #codeStats .row > [class*="col-lg-4"]:nth-child(1) { color: #00766a !important; }
+html[data-theme="light"] #codeStats .row > [class*="col-lg-4"]:nth-child(2) { color: #8a5a00 !important; }
+html[data-theme="light"] #codeStats .row > [class*="col-lg-4"]:nth-child(3) { color: #b3261e !important; }
+html[data-theme="light"] .lc-bar,
+html[data-theme="light"] .gh-langs__bar { background-color: var(--ls-bg-2) !important; }
+html[data-theme="light"] .hm-l-0,
+html[data-theme="light"] .hm-lc-0 { background: rgba(15, 42, 44, 0.07); }
+html[data-theme="light"] .gh-tooltip { background: var(--ls-ink) !important; color: #ffffff !important; border-color: var(--ls-ink) !important; }
+html[data-theme="light"] .wakatime-zoom,
+html[data-theme="light"] .portfolio-card-zoom { background: rgba(255, 255, 255, 0.92) !important; color: var(--ls-ink) !important; border-color: var(--ls-line-2) !important; }
+
+/* ---- Shelves --------------------------------------------------------------- */
+html[data-theme="light"] .book-title,
+html[data-theme="light"] .film-title { color: var(--ls-ink) !important; }
+html[data-theme="light"] .book-author,
+html[data-theme="light"] .film-meta { color: var(--ls-ink-3) !important; }
+html[data-theme="light"] .book-cover-wrap { box-shadow: 0 6px 18px rgba(15, 42, 44, 0.16), 0 0 0 1px var(--ls-line) !important; }
+html[data-theme="light"] .book-skeleton .book-cover-wrap,
+html[data-theme="light"] .film-skeleton .film-poster-wrap,
+html[data-theme="light"] .beyond-video-skeleton { background: linear-gradient(110deg, #e6f2f0 8%, #f4faf9 18%, #e6f2f0 33%) !important; background-size: 200% 100% !important; }
+html[data-theme="light"] .pv-rail-btn { background: var(--ls-surface) !important; color: var(--ls-ink) !important; border-color: var(--ls-line-2) !important; box-shadow: var(--ls-shadow); }
+html[data-theme="light"] .pv-rail-btn:hover { color: var(--ls-aqua-deep) !important; border-color: var(--ls-aqua-deep) !important; }
+/* Ratings / series badges sit on the cover art, so they stay dark. */
+
+/* ---- Footer ----------------------------------------------------------------- */
+html[data-theme="light"] .footer,
+html[data-theme="light"] .copyright { background: var(--ls-ink) !important; color: #e8f4f3 !important; }
+html[data-theme="light"] .footer-line,
+html[data-theme="light"] .footer-email,
+html[data-theme="light"] .footer-legacy,
+html[data-theme="light"] .footer-social,
+html[data-theme="light"] .footer-kbd,
+html[data-theme="light"] .footer-theme-note,
+html[data-theme="light"] .copyright-line,
+html[data-theme="light"] .copyright-line .legacy-link { color: rgba(232, 244, 243, 0.8) !important; }
+html[data-theme="light"] .footer-email i,
+html[data-theme="light"] .footer-copy-mark,
+html[data-theme="light"] .footer-line-sep,
+html[data-theme="light"] .footer-theme-note strong { color: var(--ls-aqua) !important; }
+html[data-theme="light"] .footer-email:hover,
+html[data-theme="light"] .footer-legacy:hover,
+html[data-theme="light"] .footer-social:hover,
+html[data-theme="light"] .footer-kbd:hover { color: var(--ls-aqua) !important; }
+html[data-theme="light"] .footer-kbd kbd { color: #e8f4f3 !important; border-color: rgba(92, 198, 196, 0.6) !important; }
+
+/* ---- Floating + overlay UI ---------------------------------------------------- */
+html[data-theme="light"] .scroll-fab { background: rgba(255, 255, 255, 0.92) !important; border-color: var(--ls-line-2) !important; box-shadow: var(--ls-shadow) !important; }
+html[data-theme="light"] .scroll-fab-icon { color: var(--ls-aqua-deep) !important; }
+html[data-theme="light"] .scroll-fab-track { stroke: var(--ls-line) !important; }
+html[data-theme="light"] .scroll-fab-progress { stroke: var(--ls-aqua-deep) !important; }
+
+/* Search palette, toast, shortcuts dialog, skip bar */
+html[data-theme="light"] .pv-palette-box,
+html[data-theme="light"] dialog.pv-kbd,
+html[data-theme="light"] .pv-skipbar,
+html[data-theme="light"] .pv-rail-hint {
+	background: var(--ls-surface) !important;
+	color: var(--ls-ink) !important;
+	border-color: var(--ls-line-2) !important;
+	box-shadow: 0 24px 60px rgba(15, 42, 44, 0.18) !important;
+}
+html[data-theme="light"] dialog.pv-kbd::backdrop { background: rgba(15, 42, 44, 0.35); }
+html[data-theme="light"] .pv-kbd-head h2,
+html[data-theme="light"] .pv-palette-input,
+html[data-theme="light"] .pv-palette-item[aria-selected="true"],
+html[data-theme="light"] .pv-palette-item mark { color: var(--ls-ink) !important; }
+html[data-theme="light"] .pv-kbd-intro,
+html[data-theme="light"] .pv-kbd-table td,
+html[data-theme="light"] .pv-palette-item,
+html[data-theme="light"] .pv-skipbar-note { color: var(--ls-ink-2) !important; }
+html[data-theme="light"] .pv-palette-input::placeholder,
+html[data-theme="light"] .pv-palette-item .pv-kind,
+html[data-theme="light"] .pv-palette-item .pv-snip,
+html[data-theme="light"] .pv-palette-empty,
+html[data-theme="light"] .pv-palette-foot { color: var(--ls-ink-3) !important; }
+html[data-theme="light"] .pv-palette-item[aria-selected="true"] { background: var(--ls-aqua-soft) !important; }
+html[data-theme="light"] .pv-palette-item mark { background: rgba(92, 198, 196, 0.4) !important; }
+html[data-theme="light"] .pv-skipbar kbd,
+html[data-theme="light"] .pv-rail-hint kbd,
+html[data-theme="light"] .pv-kbd kbd { background: var(--ls-bg-2) !important; color: var(--ls-ink) !important; border-color: var(--ls-line-2) !important; }
+html[data-theme="light"] .pv-kbd-close { color: var(--ls-ink) !important; border-color: var(--ls-line-2) !important; }
+html[data-theme="light"] .pv-skip:not(.pv-skip--alt) { background: var(--ls-aqua-deep) !important; color: #ffffff !important; }
+html[data-theme="light"] .pv-skip--alt { color: var(--ls-ink) !important; }
+html[data-theme="light"] .pv-toast { background: var(--ls-ink) !important; color: #ffffff !important; }
+
+/* Résumé + certificates modals: light chrome around the content. */
+html[data-theme="light"] .resume-modal,
+html[data-theme="light"] .certs-modal { background: rgba(15, 42, 44, 0.55) !important; }
+html[data-theme="light"] .certs-modal-panel { background: var(--ls-bg) !important; border-color: var(--ls-line) !important; }
+html[data-theme="light"] .certs-modal-toolbar,
+html[data-theme="light"] .resume-modal-toolbar { background: var(--ls-surface) !important; border-color: var(--ls-line) !important; }
+html[data-theme="light"] .certs-modal-title,
+html[data-theme="light"] .resume-modal-title { color: var(--ls-ink) !important; }
+html[data-theme="light"] .certs-modal-title i { color: var(--ls-aqua-deep) !important; }
+html[data-theme="light"] .certs-modal-close,
+html[data-theme="light"] .resume-modal-close { background: var(--ls-surface) !important; color: var(--ls-ink) !important; border-color: var(--ls-line-2) !important; }
+html[data-theme="light"] .resume-modal-download { background: var(--ls-aqua-deep) !important; color: #ffffff !important; border-color: var(--ls-aqua-deep) !important; }
+/* Expanded photos (lightbox + Interests photo/video viewer): sea-mist backdrop,
+   white buttons with ink icons, so opening a photo doesn't flash to black. */
+html[data-theme="light"] .lightbox,
+html[data-theme="light"] .media-viewer { background: rgba(243, 250, 249, 0.96) !important; }
+html[data-theme="light"] .lightbox-img,
+html[data-theme="light"] .mv-img,
+html[data-theme="light"] .mv-video { box-shadow: 0 24px 60px rgba(15, 42, 44, 0.22) !important; }
+html[data-theme="light"] .mv-img { background: var(--ls-surface) !important; }
+html[data-theme="light"] .lightbox-close,
+html[data-theme="light"] .mv-btn { background: var(--ls-surface) !important; color: var(--ls-ink) !important; border-color: rgba(15, 42, 44, 0.45) !important; box-shadow: var(--ls-shadow) !important; }
+html[data-theme="light"] .lightbox-close:hover,
+html[data-theme="light"] .mv-btn:hover { background: var(--ls-seaglass) !important; border-color: var(--ls-aqua-deep) !important; color: var(--ls-ink) !important; }
+html[data-theme="light"] .lightbox-close:focus-visible,
+html[data-theme="light"] .mv-btn:focus-visible { outline-color: var(--ls-aqua-deep) !important; }
+html[data-theme="light"] .mv-title { color: var(--ls-ink) !important; }
+html[data-theme="light"] .mv-counter,
+html[data-theme="light"] .mv-caption { color: var(--ls-ink-2) !important; }
+
+/* ---- Theme toggle (both themes) ---------------------------------------------- */
+.pv-theme-toggle {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 2.25rem;
+	height: 2.25rem;
+	margin-left: 0.5rem;
+	border-radius: 8px;
+	border: 1px solid var(--pv-line);
+	background: rgba(255, 255, 255, 0.03);
+	color: rgba(255, 255, 255, 0.7);
+	font-size: 0.9rem;
+	cursor: pointer;
+	transition: border-color 0.2s ease, color 0.2s ease;
+}
+.pv-theme-toggle:hover { border-color: var(--pv-brass-dim); color: #ffffff; }
+@media (max-width: 991.98px) {
+	.pv-theme-toggle { margin-left: 0; margin-right: 0.6rem; width: 2.6rem; height: 2.6rem; }
+}
+.footer-theme-note {
+	margin: 0.9rem 0 0;
+	font-size: 0.75rem;
+	color: rgba(221, 211, 189, 0.55);
+	text-align: center;
+}
+.footer-theme-note .pv-swatch {
+	display: inline-block;
+	width: 0.7em;
+	height: 0.7em;
+	margin-right: 0.35em;
+	border-radius: 50%;
+	background: #5cc6c4;
+	vertical-align: -0.05em;
+	box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+/* The note describes the theme that's on: night sky in dark, Aqua Splash in light.
+   Pure CSS off data-theme (set in <head>), so it's right on first paint. */
+.footer-theme-note .ftn-light { display: none; }
+html[data-theme="light"] .footer-theme-note .ftn-light { display: inline; }
+html[data-theme="light"] .footer-theme-note .ftn-dark { display: none; }
+.footer-theme-note .pv-swatch.pv-swatch--night {
+	background:
+		radial-gradient(circle at 30% 32%, #fff 0 0.06em, transparent 0.07em),
+		radial-gradient(circle at 68% 58%, #fff 0 0.045em, transparent 0.055em),
+		radial-gradient(circle at 45% 76%, #cfe0ff 0 0.035em, transparent 0.045em),
+		#0b1430;
+	box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+.footer-theme-note button {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+	cursor: pointer;
+}
+
+/* Smooth cross-fade when switching (not on first paint, not with reduced motion). */
+html.pv-theme-anim,
+html.pv-theme-anim *,
+html.pv-theme-anim *::before,
+html.pv-theme-anim *::after {
+	transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease !important;
+}
+@media (prefers-reduced-motion: reduce) {
+	html.pv-theme-anim, html.pv-theme-anim * { transition: none !important; }
+}

@@ -795,9 +795,12 @@ html::after {
 	border: 0;
 	border-radius: 0;
 	object-fit: cover;
-	object-position: center 30%;
-	transition: transform 0.4s ease, filter 0.4s ease;
-	filter: saturate(0.93) brightness(1.02) sepia(0.13) hue-rotate(180deg);
+	/* Anchor to the bottom so the feet keep their floor space; any trim on
+	   narrower frames comes off the top/sides instead. */
+	object-position: center bottom;
+	transition: transform 0.4s ease;
+	/* True colour — the old photo carried a blue-tint grade here
+	   (sepia + hue-rotate(180deg)), which turned the new portrait blue. */
 }
 
 .masthead picture:hover .masthead-avatar {
@@ -1056,7 +1059,7 @@ html::after {
 	transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.highlight-chip:hover {
+.highlight-chip:hover, .highlight-chip:focus-visible {
 	transform: scale(1.05);
 	box-shadow: 0 4px 20px rgba(90, 120, 145, 0.3);
 	border-color: rgba(90, 120, 145, 0.7);
@@ -1080,7 +1083,7 @@ html::after {
 
 /* Link variant — chip as anchor */
 a.highlight-chip--link,
-a.highlight-chip--link:hover,
+a.highlight-chip--link:hover, a.highlight-chip--link:focus-visible,
 a.highlight-chip--link:focus {
 	text-decoration: none;
 	cursor: pointer;
@@ -1198,7 +1201,7 @@ a.highlight-chip--link:focus {
 /* ===== Portfolio Cards (What I've Built) ===== */
 
 a.portfolio-card,
-a.portfolio-card:hover,
+a.portfolio-card:hover, a.portfolio-card:focus-visible,
 a.portfolio-card:focus {
 	text-decoration: none;
 	color: inherit;
@@ -1218,7 +1221,7 @@ a.portfolio-card:focus {
 	margin: 0 auto;
 }
 
-.portfolio-card:hover {
+.portfolio-card:hover, .portfolio-card:focus-visible {
 	transform: translateY(-8px);
 	box-shadow: 0 20px 50px rgba(90, 120, 145, 0.2);
 	border-color: rgba(90, 120, 145, 0.25);
@@ -1234,7 +1237,7 @@ a.portfolio-card:focus {
 	box-shadow: 0 0 0 1px rgba(90, 120, 145, 0.06), 0 8px 24px rgba(0, 0, 0, 0.2);
 }
 
-.portfolio-card--featured:hover {
+.portfolio-card--featured:hover, .portfolio-card--featured:focus-visible {
 	border-color: rgba(90, 120, 145, 0.55);
 	box-shadow: 0 0 0 1px rgba(90, 120, 145, 0.18), 0 24px 56px rgba(90, 120, 145, 0.22);
 }
@@ -1256,7 +1259,7 @@ a.portfolio-card:focus {
 	transform: none;
 }
 
-.portfolio-card--featured:hover .portfolio-card-img img {
+.portfolio-card--featured:hover .portfolio-card-img img, .portfolio-card--featured:focus-visible .portfolio-card-img img {
 	transform: scale(1.04);
 }
 
@@ -1309,7 +1312,7 @@ a.portfolio-card:focus {
 	object-fit: contain;
 }
 
-.portfolio-card:hover .portfolio-card-img img {
+.portfolio-card:hover .portfolio-card-img img, .portfolio-card:focus-visible .portfolio-card-img img {
 	transform: scale(1.08);
 }
 
@@ -1358,7 +1361,7 @@ a.portfolio-card:focus {
 }
 
 .portfolio-card-body--link,
-.portfolio-card-body--link:hover,
+.portfolio-card-body--link:hover, .portfolio-card-body--link:focus-visible,
 .portfolio-card-body--link:focus,
 .portfolio-card-body--link:active {
 	color: inherit;
@@ -1366,11 +1369,11 @@ a.portfolio-card:focus {
 	transition: background 0.3s ease;
 }
 
-.portfolio-card-body--link:hover {
+.portfolio-card-body--link:hover, .portfolio-card-body--link:focus-visible {
 	background: rgba(90, 120, 145, 0.06);
 }
 
-.portfolio-card-body--link:hover h5 {
+.portfolio-card-body--link:hover h5, .portfolio-card-body--link:focus-visible h5 {
 	color: var(--primary);
 }
 
@@ -1384,7 +1387,7 @@ a.portfolio-card:focus {
 	transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
-.portfolio-card-body--link:hover h5 .fa-external-link-alt {
+.portfolio-card-body--link:hover h5 .fa-external-link-alt, .portfolio-card-body--link:focus-visible h5 .fa-external-link-alt {
 	opacity: 1;
 	transform: translateX(0);
 }
@@ -1392,17 +1395,17 @@ a.portfolio-card:focus {
 /* Split card lifts as a unit on hover, same motion as every other card in
    the grid. Click targets are still split: image opens the lightbox, body
    links to the Salesforce article — but the whole card responds visually. */
-.portfolio-card--split:hover {
+.portfolio-card--split:hover, .portfolio-card--split:focus-visible {
 	transform: translateY(-8px);
 	box-shadow: 0 20px 50px rgba(90, 120, 145, 0.2);
 	border-color: rgba(90, 120, 145, 0.25);
 }
 
-.portfolio-card-img--button:hover .portfolio-card-overlay {
+.portfolio-card-img--button:hover .portfolio-card-overlay, .portfolio-card-img--button:focus-visible .portfolio-card-overlay {
 	opacity: 1;
 }
 
-.portfolio-card-img--button:hover img {
+.portfolio-card-img--button:hover img, .portfolio-card-img--button:focus-visible img {
 	transform: scale(1.06);
 }
 
@@ -1431,16 +1434,16 @@ a.portfolio-card:focus {
 	justify-content: center;
 }
 
-.portfolio-card:hover .portfolio-card-zoom,
-.portfolio-card-img--button:hover .portfolio-card-zoom,
+.portfolio-card:hover .portfolio-card-zoom, .portfolio-card:focus-visible .portfolio-card-zoom,
+.portfolio-card-img--button:hover .portfolio-card-zoom, .portfolio-card-img--button:focus-visible .portfolio-card-zoom,
 .portfolio-card-img--button:focus-visible .portfolio-card-zoom,
-.lifestyle-card:hover .portfolio-card-zoom,
+.lifestyle-card:hover .portfolio-card-zoom, .lifestyle-card:focus-visible .portfolio-card-zoom,
 .lifestyle-img:focus-visible .portfolio-card-zoom {
 	opacity: 1;
 	transform: scale(1);
 }
 
-.portfolio-card-img--button:hover .portfolio-card-zoom,
+.portfolio-card-img--button:hover .portfolio-card-zoom, .portfolio-card-img--button:focus-visible .portfolio-card-zoom,
 .lifestyle-img:hover .portfolio-card-zoom {
 	background: rgba(90, 120, 145, 0.35);
 	border-color: rgba(90, 120, 145, 0.7);
@@ -1743,7 +1746,7 @@ body.resume-open {
 	transition: opacity 0.3s ease;
 }
 
-.portfolio-card:hover .portfolio-card-overlay {
+.portfolio-card:hover .portfolio-card-overlay, .portfolio-card:focus-visible .portfolio-card-overlay {
 	opacity: 1;
 }
 
@@ -1897,7 +1900,7 @@ body.resume-open {
 	position: relative;
 }
 
-.edu-card:hover {
+.edu-card:hover, .edu-card:focus-visible {
 	transform: translateY(-6px);
 	box-shadow: 0 16px 40px rgba(90, 120, 145, 0.15);
 	border-color: rgba(90, 120, 145, 0.25);
@@ -2100,7 +2103,7 @@ body.resume-open {
 	gap: 0.25rem;
 }
 
-.exam-card:hover {
+.exam-card:hover, .exam-card:focus-visible {
 	transform: translateY(-3px);
 	box-shadow: 0 10px 30px rgba(90, 120, 145, 0.15);
 	border-color: rgba(90, 120, 145, 0.4);
@@ -2169,7 +2172,7 @@ body.resume-open {
 	transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease, border-color 0.4s ease;
 }
 
-.gh-stat-card:hover {
+.gh-stat-card:hover, .gh-stat-card:focus-visible {
 	transform: translateY(-4px);
 	box-shadow: 0 8px 25px rgba(90, 120, 145, 0.15);
 	border-color: rgba(90, 120, 145, 0.25);
@@ -2309,7 +2312,7 @@ body.resume-open {
 
 /* Repo cards */
 a.gh-repo-card,
-a.gh-repo-card:hover,
+a.gh-repo-card:hover, a.gh-repo-card:focus-visible,
 a.gh-repo-card:focus {
 	text-decoration: none;
 	color: inherit;
@@ -2327,7 +2330,7 @@ a.gh-repo-card:focus {
 	cursor: pointer;
 }
 
-.gh-repo-card:hover {
+.gh-repo-card:hover, .gh-repo-card:focus-visible {
 	transform: translateY(-5px);
 	box-shadow: 0 12px 35px rgba(90, 120, 145, 0.15);
 	border-color: rgba(90, 120, 145, 0.25);
@@ -2752,7 +2755,7 @@ a.gh-repo-card:focus {
 	color: inherit;
 }
 
-.book-card:hover {
+.book-card:hover, .book-card:focus-visible {
 	transform: translateY(-8px) scale(1.03);
 	text-decoration: none;
 	color: inherit;
@@ -2777,7 +2780,7 @@ a.gh-repo-card:focus {
 	transition: transform 0.5s ease;
 }
 
-.book-card:hover .book-cover-wrap img {
+.book-card:hover .book-cover-wrap img, .book-card:focus-visible .book-cover-wrap img {
 	transform: scale(1.06);
 }
 
@@ -2908,7 +2911,7 @@ a.gh-repo-card:focus {
 	transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease, border-color 0.4s ease;
 }
 
-.lifestyle-card:hover {
+.lifestyle-card:hover, .lifestyle-card:focus-visible {
 	transform: translateY(-6px);
 	box-shadow: 0 16px 40px rgba(90, 120, 145, 0.15);
 	border-color: rgba(90, 120, 145, 0.2);
@@ -2937,7 +2940,7 @@ a.gh-repo-card:focus {
 	transition: transform 0.6s ease;
 }
 
-.lifestyle-card:hover .lifestyle-img img {
+.lifestyle-card:hover .lifestyle-img img, .lifestyle-card:focus-visible .lifestyle-img img {
 	transform: scale(1.06);
 }
 
@@ -2958,7 +2961,7 @@ a.gh-repo-card:focus {
 	filter: drop-shadow(0 2px 8px rgba(0,0,0,0.4));
 }
 
-.lifestyle-card:hover .lifestyle-overlay {
+.lifestyle-card:hover .lifestyle-overlay, .lifestyle-card:focus-visible .lifestyle-overlay {
 	opacity: 1;
 }
 
@@ -3231,14 +3234,14 @@ a.portfolio-card::after,
 }
 
 /* On hover, the gradient lifts and brightens — the "lit edge" feel. */
-.gh-stat-card:hover::after,
-.gh-repo-card:hover::after,
-.edu-card:hover::after,
+.gh-stat-card:hover::after, .gh-stat-card:focus-visible::after,
+.gh-repo-card:hover::after, .gh-repo-card:focus-visible::after,
+.edu-card:hover::after, .edu-card:focus-visible::after,
 .timeline-panel:hover::after,
-.lifestyle-card:hover::after,
-a.portfolio-card:hover::after,
+.lifestyle-card:hover::after, .lifestyle-card:focus-visible::after,
+a.portfolio-card:hover::after, a.portfolio-card:focus-visible::after,
 .skill-badge:hover::after,
-.book-card:hover::after {
+.book-card:hover::after, .book-card:focus-visible::after {
 	opacity: 1;
 	background: linear-gradient(135deg,
 		rgba(181, 151, 96, 0.85) 0%,
@@ -3377,7 +3380,7 @@ a.portfolio-card:hover::after,
 	transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.film-card:hover {
+.film-card:hover, .film-card:focus-visible {
 	transform: translateY(-8px) scale(1.03);
 	color: inherit;
 }
@@ -3396,7 +3399,7 @@ a.portfolio-card:hover::after,
 	transition: box-shadow 0.4s ease;
 }
 
-.film-card:hover .film-poster-wrap {
+.film-card:hover .film-poster-wrap, .film-card:focus-visible .film-poster-wrap {
 	box-shadow:
 		0 14px 32px rgba(0, 0, 0, 0.7),
 		0 0 0 1px rgba(181, 151, 96, 0.55);
@@ -3410,7 +3413,7 @@ a.portfolio-card:hover::after,
 	transition: transform 0.55s ease;
 }
 
-.film-card:hover .film-poster-wrap img {
+.film-card:hover .film-poster-wrap img, .film-card:focus-visible .film-poster-wrap img {
 	transform: scale(1.05);
 }
 
@@ -3497,7 +3500,7 @@ a.portfolio-card:hover::after,
 	transition: transform 0.5s ease;
 }
 
-.portfolio-card:hover .portfolio-card-icon {
+.portfolio-card:hover .portfolio-card-icon, .portfolio-card:focus-visible .portfolio-card-icon {
 	transform: scale(1.08);
 }
 
@@ -3610,7 +3613,7 @@ a.portfolio-card:hover::after,
 	transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
 }
 
-.cert-tile-card:hover {
+.cert-tile-card:hover, .cert-tile-card:focus-visible {
 	background: rgba(90, 120, 145, 0.06);
 	border-color: rgba(90, 120, 145, 0.2);
 	transform: translateY(-3px);
@@ -4103,7 +4106,7 @@ body::after {
 	fill: var(--at-brass-1) !important;
 }
 
-.highlight-chip:hover {
+.highlight-chip:hover, .highlight-chip:focus-visible {
 	border-color: rgba(212, 175, 106, 0.78) !important;
 	box-shadow: 0 6px 22px rgba(212, 175, 106, 0.22) !important;
 }
@@ -4295,13 +4298,13 @@ a.portfolio-card,
 		0 12px 40px rgba(0, 0, 0, 0.45) !important;
 }
 
-.gh-stat-card:hover,
-.gh-repo-card:hover,
-.edu-card:hover,
+.gh-stat-card:hover, .gh-stat-card:focus-visible,
+.gh-repo-card:hover, .gh-repo-card:focus-visible,
+.edu-card:hover, .edu-card:focus-visible,
 .timeline-panel:hover,
-.lifestyle-card:hover,
-a.portfolio-card:hover,
-.portfolio-card:hover,
+.lifestyle-card:hover, .lifestyle-card:focus-visible,
+a.portfolio-card:hover, a.portfolio-card:focus-visible,
+.portfolio-card:hover, .portfolio-card:focus-visible,
 .skill-badge:hover {
 	box-shadow:
 		inset 0 1px 0 rgba(212, 175, 106, 0.18),
@@ -4316,7 +4319,7 @@ a.portfolio-card.portfolio-card--featured {
 	border-color: rgba(212, 175, 106, 0.32) !important;
 }
 
-a.portfolio-card.portfolio-card--featured:hover {
+a.portfolio-card.portfolio-card--featured:hover, a.portfolio-card.portfolio-card--featured:focus-visible {
 	border-color: rgba(212, 175, 106, 0.65) !important;
 }
 
@@ -4419,7 +4422,7 @@ a.portfolio-card.portfolio-card--featured:hover {
 }
 
 /* On hover, 5★ books pick up the brass-rim treatment — same as film-card. */
-.book-card--star5:hover .book-cover-wrap {
+.book-card--star5:hover .book-cover-wrap, .book-card--star5:focus-visible .book-cover-wrap {
 	box-shadow:
 		0 14px 32px rgba(0, 0, 0, 0.7),
 		0 0 0 1px rgba(181, 151, 96, 0.55);
@@ -4473,7 +4476,7 @@ a.portfolio-card.portfolio-card--featured:hover {
 		6px 6px 0 -2px rgba(20, 16, 10, 0.7);
 }
 
-.bookshelf-scroll .book-card--series:hover .book-cover-wrap {
+.bookshelf-scroll .book-card--series:hover .book-cover-wrap, .bookshelf-scroll .book-card--series:focus-visible .book-cover-wrap {
 	box-shadow:
 		0 18px 36px rgba(0, 0, 0, 0.7),
 		3px 3px 0 -1px rgba(30, 24, 14, 0.9),
@@ -4809,7 +4812,7 @@ h1, h2, h3, h4, h5, h6 {
    selector below applies an extra `scale(1.08)` from `.portfolio-card:hover
    .portfolio-card-img img`, so on hover the CF logo will land at
    1.12 × 1.08 ≈ 1.21, still in good taste). */
-.portfolio-card:hover .portfolio-card-img--cf img {
+.portfolio-card:hover .portfolio-card-img--cf img, .portfolio-card:focus-visible .portfolio-card-img--cf img {
 	transform: scale(1.21);
 }
 
@@ -4944,7 +4947,7 @@ h1, h2, h3, h4, h5, h6 {
 	letter-spacing: 0.02em;
 	transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
 }
-.gh-repo-card:hover .gh-lang-chip {
+.gh-repo-card:hover .gh-lang-chip, .gh-repo-card:focus-visible .gh-lang-chip {
 	background: rgba(255, 255, 255, 0.05);
 	border-color: rgba(154, 122, 62, 0.25);
 	color: rgba(255, 255, 255, 0.75);

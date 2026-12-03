@@ -48,7 +48,21 @@
 	<link href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css" rel="stylesheet">
 
 	<!-- Custom CSS -->
-	<link href="css/styles.css" rel="stylesheet">
+	<link href="css/styles.css?v=20261203" rel="stylesheet">
+	<link href="css/enhance.css?v=20261203d" rel="stylesheet">
+	<link href="css/theme-light.css?v=20261203d" rel="stylesheet">
+	<!-- Theme before first paint (no flash): the visitor's saved choice, else
+	     their OS light/dark setting. Light = Pantone 2027 "Aqua Splash". -->
+	<script>
+		(function () {
+			var t = null;
+			try { t = localStorage.getItem("abj-theme"); } catch (e) {}
+			if (t !== "light" && t !== "dark") t = window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+			document.documentElement.setAttribute("data-theme", t);
+			var m = document.querySelector('meta[name="theme-color"]');
+			if (m) m.setAttribute("content", t === "light" ? "#f3faf9" : "#08090d");
+		})();
+	</script>
 </head>
 <body id="page-top">
 
@@ -89,13 +103,17 @@
 		</div>
 	</nav>
 
-	<main>
+	<main id="main" tabindex="-1">
 		<!-- Hero / Masthead -->
 		<section class="masthead text-white text-center">
 			<div class="container d-flex align-items-center flex-column masthead-content">
 				<picture>
-					<source srcset="assets/abj-hero.webp" type="image/webp">
-					<img alt="Abhijay Mitra" class="masthead-avatar mb-5 zoomable" src="assets/abj-hero.jpg" data-lightbox-src="assets/abj-hero.jpg" data-lightbox-alt="Abhijay Mitra (AbJ)">
+					<!-- One photo per theme (night shot in dark, boat at sea in light). The
+					     src is set by the script below from data-theme, so only the
+					     active theme's photo downloads; the other loads if you switch. -->
+					<img id="heroImg" alt="Abhijay Mitra" class="masthead-avatar mb-5 zoomable" width="1100" height="1375" fetchpriority="high" data-src-dark="assets/abj-hero-2026.jpg?v=7" data-src-light="assets/abj-hero-2026-light.jpg?v=1" data-lightbox-alt="Abhijay Mitra (AbJ)">
+					<script>(function (i) { var s = i.getAttribute(document.documentElement.getAttribute("data-theme") === "light" ? "data-src-light" : "data-src-dark"); i.src = s; i.setAttribute("data-lightbox-src", s); })(document.getElementById("heroImg"));</script>
+					<noscript><img alt="Abhijay Mitra" class="masthead-avatar mb-5" src="assets/abj-hero-2026.jpg?v=7"></noscript>
 				</picture>
 				<h1 class="masthead-heading text-uppercase mb-0">Abhijay Mitra (AbJ)</h1>
 				<div class="divider-custom divider-light">
@@ -329,6 +347,9 @@
 				</div>
 				<div class="row text-center mt-5 skill-grid">
 					<div class="col-lg-3 col-md-4 col-6 mb-4" data-aos="fade-up" data-aos-delay="0">
+						<div class="skill-badge"><i class="fas fa-robot fa-2x mb-2"></i><br>Agentic Engineering &amp; AI Tools</div>
+					</div>
+					<div class="col-lg-3 col-md-4 col-6 mb-4" data-aos="fade-up" data-aos-delay="0">
 						<div class="skill-badge"><i class="fab fa-java fa-2x mb-2"></i><br>Java</div>
 					</div>
 					<div class="col-lg-3 col-md-4 col-6 mb-4" data-aos="fade-up" data-aos-delay="50">
@@ -342,9 +363,6 @@
 					</div>
 					<div class="col-lg-3 col-md-4 col-6 mb-4" data-aos="fade-up" data-aos-delay="175">
 						<div class="skill-badge"><i class="fas fa-code fa-2x mb-2"></i><br>C++</div>
-					</div>
-					<div class="col-lg-3 col-md-4 col-6 mb-4" data-aos="fade-up" data-aos-delay="200">
-						<div class="skill-badge"><i class="fas fa-robot fa-2x mb-2"></i><br>AI Tools</div>
 					</div>
 					<div class="col-lg-3 col-md-4 col-6 mb-4" data-aos="fade-up" data-aos-delay="250">
 						<div class="skill-badge"><i class="fas fa-project-diagram fa-2x mb-2"></i><br>Data Model Design</div>
@@ -370,7 +388,7 @@
 					<div class="col-md-6 col-lg-4 mb-5" data-aos="fade-up" data-aos-easing="ease-in-sine">
 						<a class="portfolio-card portfolio-card--featured" href="https://abhj.github.io/abj-blogs" target="_blank" rel="noopener">
 							<div class="portfolio-card-img">
-								<img alt="ABJ Blogs" class="img-fluid" src="assets/abj-blog-preview.svg">
+								<img alt="ABJ Blogs" class="img-fluid" src="assets/abj-blog-preview.svg" loading="lazy" decoding="async">
 								<div class="portfolio-card-overlay"><i class="fas fa-book-open fa-lg"></i></div>
 							</div>
 							<div class="portfolio-card-body">
@@ -383,7 +401,7 @@
 					<div class="col-md-6 col-lg-4 mb-5" data-aos="fade-up" data-aos-delay="50" data-aos-easing="ease-in-sine">
 						<a class="portfolio-card portfolio-card--featured" href="https://abhj.github.io/lld-learn" target="_blank" rel="noopener">
 							<div class="portfolio-card-img">
-								<img alt="LLD Problems — tests running in browser" class="img-fluid" src="assets/lld-showcase.svg">
+								<img alt="LLD Problems — tests running in browser" class="img-fluid" src="assets/lld-showcase.svg" loading="lazy" decoding="async">
 								<div class="portfolio-card-overlay"><i class="fas fa-external-link-alt fa-lg"></i></div>
 							</div>
 							<div class="portfolio-card-body">
@@ -396,7 +414,7 @@
 					<div class="col-md-6 col-lg-4 mb-5" id="allstar-card" data-aos="fade-up" data-aos-delay="100" data-aos-easing="ease-in-sine">
 						<div class="portfolio-card portfolio-card--split">
 							<button type="button" class="portfolio-card-img portfolio-card-img--portrait portfolio-card-img--button" style="background-image: url('assets/tp-allstar-award.jpg');" data-lightbox-src="assets/tp-allstar-award.jpg" data-lightbox-alt="T&amp;P All Star Award — Abhijay Mitra (AbJ), FY26" aria-label="View full-size award photo">
-								<img alt="T&amp;P All Star Award" class="img-fluid" src="assets/tp-allstar-award.jpg">
+								<img alt="T&amp;P All Star Award" class="img-fluid" src="assets/tp-allstar-award.jpg" loading="lazy" decoding="async">
 								<div class="portfolio-card-overlay"><i class="fas fa-search-plus fa-lg"></i></div>
 								<span class="portfolio-card-zoom" aria-hidden="true"><i class="fas fa-expand-arrows-alt"></i></span>
 							</button>
@@ -409,7 +427,7 @@
 					<div class="col-md-6 col-lg-4 mb-5" data-aos="fade-up" data-aos-delay="200" data-aos-easing="ease-in-sine">
 						<a class="portfolio-card" href="https://www.quora.com/profile/Abhijay-Mitra" target="_blank" rel="noopener">
 							<div class="portfolio-card-img">
-								<img alt="Quora" class="img-fluid" src="https://raw.githubusercontent.com/AbhJ/abhj/master/image/quora.png">
+								<img alt="Quora" class="img-fluid" src="https://raw.githubusercontent.com/AbhJ/abhj/master/image/quora.png" loading="lazy" decoding="async">
 								<div class="portfolio-card-overlay"><i class="fas fa-external-link-alt fa-lg"></i></div>
 							</div>
 							<div class="portfolio-card-body">
@@ -421,7 +439,7 @@
 					<div class="col-md-6 col-lg-4 mb-5" data-aos="fade-up" data-aos-delay="300" data-aos-easing="ease-in-sine">
 						<a class="portfolio-card" href="https://www.stopstalk.com/user/profile/abj" target="_blank" rel="noopener">
 							<div class="portfolio-card-img portfolio-card-img--compact">
-								<img alt="StopStalk" class="img-fluid" src="https://raw.githubusercontent.com/AbhJ/abhj/master/image/s.png">
+								<img alt="StopStalk" class="img-fluid" src="https://raw.githubusercontent.com/AbhJ/abhj/master/image/s.png" loading="lazy" decoding="async">
 								<div class="portfolio-card-overlay"><i class="fas fa-external-link-alt fa-lg"></i></div>
 							</div>
 							<div class="portfolio-card-body">
@@ -749,19 +767,19 @@
 
 				<div class="wakatime-grid" data-aos="zoom-in">
 					<figure class="wakatime-card zoomable-figure" data-lightbox-src="https://wakatime.com/share/@abhj/88bb3b86-cc49-4284-ab0c-f79130413f96.svg" data-lightbox-alt="WakaTime — Languages" data-lightbox-class="lightbox-img--wakatime">
-						<img src="https://wakatime.com/share/@abhj/88bb3b86-cc49-4284-ab0c-f79130413f96.svg" alt="WakaTime Languages">
+						<img src="https://wakatime.com/share/@abhj/88bb3b86-cc49-4284-ab0c-f79130413f96.svg" alt="WakaTime Languages" loading="lazy" decoding="async">
 						<span class="wakatime-zoom" aria-hidden="true"><i class="fas fa-expand-arrows-alt"></i></span>
 					</figure>
 					<figure class="wakatime-card zoomable-figure" data-lightbox-src="https://wakatime.com/share/@abhj/3e8ba326-54f6-40f7-b53d-872d029c3e25.svg" data-lightbox-alt="WakaTime — Editors" data-lightbox-class="lightbox-img--wakatime">
-						<img src="https://wakatime.com/share/@abhj/3e8ba326-54f6-40f7-b53d-872d029c3e25.svg" alt="WakaTime Editors">
+						<img src="https://wakatime.com/share/@abhj/3e8ba326-54f6-40f7-b53d-872d029c3e25.svg" alt="WakaTime Editors" loading="lazy" decoding="async">
 						<span class="wakatime-zoom" aria-hidden="true"><i class="fas fa-expand-arrows-alt"></i></span>
 					</figure>
 					<figure class="wakatime-card zoomable-figure" data-lightbox-src="https://wakatime.com/share/@abhj/38cd03a8-4664-4676-bde8-f75495a93663.svg" data-lightbox-alt="WakaTime — Coding Activity" data-lightbox-class="lightbox-img--wakatime">
-						<img src="https://wakatime.com/share/@abhj/38cd03a8-4664-4676-bde8-f75495a93663.svg" alt="WakaTime Coding Activity">
+						<img src="https://wakatime.com/share/@abhj/38cd03a8-4664-4676-bde8-f75495a93663.svg" alt="WakaTime Coding Activity" loading="lazy" decoding="async">
 						<span class="wakatime-zoom" aria-hidden="true"><i class="fas fa-expand-arrows-alt"></i></span>
 					</figure>
 					<figure class="wakatime-card zoomable-figure" data-lightbox-src="https://wakatime.com/share/@abhj/be2d0598-92a9-414e-b0d1-8ff4b984dd6f.svg" data-lightbox-alt="WakaTime — Operating Systems" data-lightbox-class="lightbox-img--wakatime">
-						<img src="https://wakatime.com/share/@abhj/be2d0598-92a9-414e-b0d1-8ff4b984dd6f.svg" alt="WakaTime Operating Systems">
+						<img src="https://wakatime.com/share/@abhj/be2d0598-92a9-414e-b0d1-8ff4b984dd6f.svg" alt="WakaTime Operating Systems" loading="lazy" decoding="async">
 						<span class="wakatime-zoom" aria-hidden="true"><i class="fas fa-expand-arrows-alt"></i></span>
 					</figure>
 				</div>
@@ -784,10 +802,11 @@
 				<div class="row justify-content-center mb-5">
 					<div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up">
 						<div class="lifestyle-card">
-							<button type="button" class="lifestyle-img zoomable-btn" data-lightbox-src="assets/gym.jpg" data-lightbox-alt="Gym" aria-label="View full-size Gym photo">
-								<img src="assets/gym.jpg" alt="Gym" loading="lazy">
-								<span class="portfolio-card-zoom" aria-hidden="true"><i class="fas fa-expand-arrows-alt"></i></span>
-							</button>
+							<div class="lifestyle-img">
+								<img src="assets/life/strength-tile.jpg" alt="Me from behind in black and white, arms flexed in front of a dumbbell rack and gym mirror" width="750" height="1000" loading="lazy" decoding="async">
+								<button type="button" class="lifestyle-expand" data-media="strength" data-start="0" aria-haspopup="dialog" aria-label="Expand my strength training tile photo" title="Expand photo"><i class="fas fa-expand" aria-hidden="true"></i></button>
+								<button type="button" class="lifestyle-more" data-media="strength" data-start="0" aria-haspopup="dialog" aria-label="Strength training: see all 5 photos"><span class="lifestyle-more-pill"><i class="fas fa-images" aria-hidden="true"></i> See all 5 photos</span></button>
+							</div>
 							<div class="lifestyle-body">
 								<h5><i class="fas fa-dumbbell mr-2"></i>Strength Training</h5>
 								<p>A long-standing routine built around consistency, focus, and steady progression.</p>
@@ -796,10 +815,11 @@
 					</div>
 					<div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="100">
 						<div class="lifestyle-card">
-							<button type="button" class="lifestyle-img zoomable-btn" data-lightbox-src="https://raw.githubusercontent.com/AbhJ/public-portfolio/master/assets/travel.jpg" data-lightbox-alt="Travel" aria-label="View full-size Travel photo">
-								<img src="https://raw.githubusercontent.com/AbhJ/public-portfolio/master/assets/travel.jpg" alt="Travel" loading="lazy">
-								<span class="portfolio-card-zoom" aria-hidden="true"><i class="fas fa-expand-arrows-alt"></i></span>
-							</button>
+							<div class="lifestyle-img">
+								<img src="assets/life/travel-tile.jpg" alt="Me at sunset on a beach, silhouetted against a football goal with a friend sitting on top of it" width="750" height="1000" loading="lazy" decoding="async">
+								<button type="button" class="lifestyle-expand" data-media="travel" data-start="0" aria-haspopup="dialog" aria-label="Expand my travel tile photo" title="Expand photo"><i class="fas fa-expand" aria-hidden="true"></i></button>
+								<button type="button" class="lifestyle-more" data-media="travel" data-start="0" aria-haspopup="dialog" aria-label="Travel: see 6 photos and my waterfall video"><span class="lifestyle-more-pill"><i class="fas fa-images" aria-hidden="true"></i> 6 photos + video</span></button>
+							</div>
 							<div class="lifestyle-body">
 								<h5><i class="fas fa-map-marked-alt mr-2"></i>Travel</h5>
 								<p>New places, new conversations, new perspectives — a habit of looking outward.</p>
@@ -808,10 +828,11 @@
 					</div>
 					<div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="200">
 						<div class="lifestyle-card">
-							<button type="button" class="lifestyle-img zoomable-btn" data-lightbox-src="https://raw.githubusercontent.com/AbhJ/public-portfolio/master/assets/bike.jpg" data-lightbox-alt="Riding" aria-label="View full-size Riding photo">
-								<img src="https://raw.githubusercontent.com/AbhJ/public-portfolio/master/assets/bike.jpg" alt="Bike" loading="lazy" style="object-position: 35% top;">
-								<span class="portfolio-card-zoom" aria-hidden="true"><i class="fas fa-expand-arrows-alt"></i></span>
-							</button>
+							<div class="lifestyle-img">
+								<img src="assets/life/riding-tile.jpg" alt="Me standing behind my black BMW sports motorcycle at a hilltop viewpoint" width="750" height="1000" loading="lazy" decoding="async" style="object-position: center 60%;">
+								<button type="button" class="lifestyle-expand" data-media="riding" data-start="0" aria-haspopup="dialog" aria-label="Expand my motorcycling tile photo" title="Expand photo"><i class="fas fa-expand" aria-hidden="true"></i></button>
+								<button type="button" class="lifestyle-more" data-media="riding" data-start="0" aria-haspopup="dialog" aria-label="Motorcycling: see 4 photos and my ride video"><span class="lifestyle-more-pill"><i class="fas fa-images" aria-hidden="true"></i> 4 photos + video</span></button>
+							</div>
 							<div class="lifestyle-body">
 								<h5><i class="fas fa-motorcycle mr-2"></i>Motorcycling</h5>
 								<p>Long-distance rides as a way to reset — solitude, attention, and open road.</p>
@@ -1138,6 +1159,8 @@
 						&copy; <span id="year"></span> Abhijay Mitra <span class="footer-copy-mark">(AbJ)</span>
 						<span class="footer-line-sep" aria-hidden="true">·</span>
 						<a class="footer-legacy" href="legacy.html">old portfolio &rarr;</a>
+						<span class="footer-line-sep" aria-hidden="true">·</span>
+						<button type="button" class="footer-kbd" data-kbd-help aria-label="This site is fully keyboard accessible. Show keyboard shortcuts" aria-keyshortcuts="?"><i class="fas fa-keyboard" aria-hidden="true"></i> Keyboard accessible &middot; press <kbd aria-hidden="true">?</kbd></button>
 					</small>
 					<nav class="footer-socials" aria-label="Social links">
 						<a class="footer-social" href="https://github.com/AbhJ" aria-label="GitHub"><i class="fab fa-github"></i></a>
@@ -1147,6 +1170,11 @@
 						<a class="footer-social" href="https://www.instagram.com/abjkgp" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
 					</nav>
 				</div>
+				<p class="footer-theme-note" id="themeNote">
+					<span class="ftn-dark"><span class="pv-swatch pv-swatch--night" aria-hidden="true"></span>The dark theme is <strong>a night under the stars</strong>.</span>
+					<span class="ftn-light"><span class="pv-swatch" aria-hidden="true"></span>The light theme is built around <strong>Aqua Splash</strong>, Pantone&rsquo;s Color of the Year 2027.</span>
+					<button type="button" data-theme-toggle>Switch to light theme</button>
+				</p>
 				<span id="month" hidden></span>
 			</div>
 		</footer>
@@ -1159,12 +1187,36 @@
 			<img class="lightbox-img" id="lightboxImg" alt="">
 		</div>
 
+		<!-- Media viewer — photo gallery + muted video player for the
+		     Interests tiles. Driven by js/media.js; hidden until opened. -->
+		<div class="media-viewer" id="mediaViewer" role="dialog" aria-modal="true" aria-labelledby="mvTitle" aria-describedby="mvCaption" hidden>
+			<div class="mv-panel">
+				<div class="mv-toolbar">
+					<h2 class="mv-title" id="mvTitle">Gallery</h2>
+					<p class="mv-counter" id="mvCounter" aria-live="polite" aria-atomic="true"></p>
+					<button class="mv-btn mv-close" type="button" aria-label="Close viewer"><i class="fas fa-times" aria-hidden="true"></i></button>
+				</div>
+				<div class="mv-stage">
+					<button class="mv-btn mv-nav mv-prev" type="button" aria-label="Previous photo"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+					<img class="mv-img" id="mvImg" alt="">
+					<video class="mv-video" id="mvVideo" muted playsinline loop preload="none" hidden></video>
+					<button class="mv-btn mv-nav mv-next" type="button" aria-label="Next photo"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+				</div>
+				<p class="mv-caption" id="mvCaption"></p>
+				<div class="mv-controls" hidden>
+					<button class="mv-btn mv-pill mv-play" type="button" aria-label="Pause video"><span class="mv-ico" aria-hidden="true"><i class="fas fa-pause"></i></span> <span class="mv-label">Pause</span></button>
+					<button class="mv-btn mv-pill mv-mute" type="button" aria-label="Unmute video"><span class="mv-ico" aria-hidden="true"><i class="fas fa-volume-mute"></i></span> <span class="mv-label">Unmute</span></button>
+				</div>
+				<p class="sr-only" id="mvHelp">Use the left and right arrow keys to change photos. Press Escape to close.</p>
+			</div>
+		</div>
+
 		<!-- Resume Modal — in-page PDF viewer with download option -->
 		<div class="resume-modal" id="resumeModal" aria-hidden="true" role="dialog" aria-label="Resume viewer">
 			<div class="resume-modal-toolbar">
 				<span class="resume-modal-title">Resume &middot; Abhijay Mitra</span>
 				<div class="resume-modal-actions">
-					<a class="resume-modal-download" href="assets/resume-abhj.pdf" download>
+					<a class="resume-modal-download" href="assets/resume-abhj.pdf?v=20261202" download>
 						<i class="fas fa-download mr-2"></i> Download
 					</a>
 					<button type="button" class="resume-modal-close" aria-label="Close resume">
@@ -1282,6 +1334,8 @@
 	<script src="data/books.js"></script>
 	<script src="data/music.js"></script>
 	<script src="data/mal.js"></script>
-	<script src="js/main.js"></script>
+	<script src="js/main.js?v=20261203"></script>
+	<script src="js/enhance.js?v=20261203f"></script>
+	<script src="js/media.js?v=20261203d"></script>
 </body>
 </html>

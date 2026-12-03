@@ -1,5 +1,5 @@
 window.ABJ_MUSIC = {
-  "updated": "2026-06-07",
+  "updated": "2026-12-02",
   "tracks": [
     {
       "url": "https://music.apple.com/in/album/jolene/1738363766?i=1738363893",
@@ -19,7 +19,7 @@ window.ABJ_MUSIC = {
     {
       "url": "https://music.apple.com/in/album/jab-bhi-koi-haseena/1329127692?i=1329127699",
       "title": "Jab Bhi Koi Haseena",
-      "artist": "KK"
+      "artist": "KK & Sameer"
     },
     {
       "url": "https://music.apple.com/in/album/diet-pepsi/1760427767?i=1760428041",
@@ -29,42 +29,42 @@ window.ABJ_MUSIC = {
     {
       "url": "https://music.apple.com/in/album/haan-tu-hain/1628102591?i=1628102602",
       "title": "Haan Tu Hain",
-      "artist": "Pritam"
+      "artist": "Pritam & KK"
     },
     {
       "url": "https://music.apple.com/in/album/dil-ibaadat/1628102591?i=1628102599",
       "title": "Dil Ibaadat",
-      "artist": "Pritam"
+      "artist": "Pritam & KK"
     },
     {
       "url": "https://music.apple.com/in/album/tujhe-sochta-hoon/1628102591?i=1628102607",
       "title": "Tujhe Sochta Hoon",
-      "artist": "Pritam"
+      "artist": "Pritam & KK"
     },
     {
       "url": "https://music.apple.com/in/album/o-meri-jaan/1628102591?i=1628102608",
       "title": "O Meri Jaan",
-      "artist": "Pritam"
+      "artist": "Pritam & KK"
     },
     {
       "url": "https://music.apple.com/in/album/tumse-milna/1115786101?i=1115786568",
       "title": "Tumse Milna",
-      "artist": "Udit Narayan"
+      "artist": "Udit Narayan & Alka Yagnik"
     },
     {
       "url": "https://music.apple.com/in/album/tere-naam/1115786101?i=1115786629",
       "title": "Tere Naam",
-      "artist": "Udit Narayan"
+      "artist": "Udit Narayan & Alka Yagnik"
     },
     {
       "url": "https://music.apple.com/in/album/oodhni/1115786101?i=1115786552",
       "title": "Oodhni",
-      "artist": "Udit Narayan"
+      "artist": "Udit Narayan & Alka Yagnik"
     },
     {
       "url": "https://music.apple.com/in/album/woh-lamhe-woh-baatein/1888495035?i=1888495036",
       "title": "Woh Lamhe Woh Baatein",
-      "artist": "Roop Kumar Rathod"
+      "artist": "Roop Kumar Rathod, Sayeed Quadri, Mithoon, Naresh Sharma & Atif Aslam"
     },
     {
       "url": "https://music.apple.com/in/album/tere-sang-yaara/1753001465?i=1753002517",
@@ -74,37 +74,37 @@ window.ABJ_MUSIC = {
     {
       "url": "https://music.apple.com/in/album/bakhuda-tumhi-ho/1537027340?i=1537027347",
       "title": "Bakhuda Tumhi Ho",
-      "artist": "Atif Aslam"
+      "artist": "Atif Aslam, Alka Yagnik & Pritam"
     },
     {
       "url": "https://music.apple.com/in/album/aadat/1888494911?i=1888494912",
       "title": "Aadat",
-      "artist": "Jal"
+      "artist": "Jal, Mithoon & Atif Aslam"
     },
     {
       "url": "https://music.apple.com/in/album/tera-hone-laga-hoon/1537029617?i=1537030225",
       "title": "Tera Hone Laga Hoon",
-      "artist": "Atif Aslam"
+      "artist": "Atif Aslam, Alisha Chinai & Pritam"
     },
     {
       "url": "https://music.apple.com/in/album/zara-sa/299583022?i=299583026",
       "title": "Zara Sa",
-      "artist": "KK"
+      "artist": "KK & Pritam"
     },
     {
       "url": "https://music.apple.com/in/album/o-humdum-suniyo-re/673594500?i=673594553",
       "title": "O Humdum Suniyo Re",
-      "artist": "KK"
+      "artist": "KK, Kunal Ganjawala, Shaan & Pravin Mani"
     },
     {
       "url": "https://music.apple.com/in/album/tu-hi-meri-shab-hai/1888494352?i=1888494363",
       "title": "Tu Hi Meri Shab Hai",
-      "artist": "Pritam"
+      "artist": "Pritam & KK"
     },
     {
-      "url": "https://music.apple.com/in/album/aashayein/1536601164?i=1536601166",
+      "url": "https://music.apple.com/in/album/aashayein/6801245822?i=6801246272",
       "title": "Aashayein",
-      "artist": "KK"
+      "artist": "Salim-Sulaiman, KK, Salim Merchant & Irfan Siddique"
     },
     {
       "url": "https://music.apple.com/in/album/naagan/1736063978?i=1736064287",
@@ -158,7 +158,7 @@ window.ABJ_MUSIC = {
     },
     {
       "url": "https://music.apple.com/in/album/kya-mujhe-pyar-hai-from-woh-lamhe/1815705089?i=1815705093",
-      "title": "Kya Mujhe Pyar Hai (From \\\"Woh Lamhe\\\")",
+      "title": "Kya Mujhe Pyar Hai (From \"Woh Lamhe\")",
       "artist": "KK"
     },
     {
@@ -169,7 +169,7 @@ window.ABJ_MUSIC = {
     {
       "url": "https://music.apple.com/in/album/maahi/299122148?i=299122165",
       "title": "Maahi",
-      "artist": "Sharib Toshi"
+      "artist": "Sharib Toshi & Toshi Sabri"
     },
     {
       "url": "https://music.apple.com/in/album/vem-dancar-kuduro-feat-big-ali/1472166275?i=1472166288",
@@ -179,7 +179,7 @@ window.ABJ_MUSIC = {
     {
       "url": "https://music.apple.com/in/album/do-ghoont-mujhe-bhi-pila-de-dance-mix/1845791276?i=1845791277",
       "title": "Do Ghoont Mujhe Bhi Pila De (Dance Mix)",
-      "artist": "Lata Mangeshkar"
+      "artist": "Lata Mangeshkar, R.D. Burman & Anand Bakshi"
     },
     {
       "url": "https://music.apple.com/in/album/do-ghoont-mujhe-bhi-pila-de/1776602791?i=1776602799",
@@ -204,16 +204,16 @@ window.ABJ_MUSIC = {
     {
       "url": "https://music.apple.com/in/album/quit-playing-games-with-my-heart-music-underlaying-words/1574305088?i=1574305090",
       "title": "Quit Playing Games (With My Heart) [music underlaying words]",
-      "artist": "Bodybangers"
+      "artist": "Bodybangers, Stephen Oaks & Just Mike"
     },
     {
       "url": "https://music.apple.com/in/album/se%C3%B1orita/1490344640?i=1490344645",
       "title": "Se\u00f1orita",
-      "artist": "Shawn Mendes"
+      "artist": "Shawn Mendes & Camila Cabello"
     },
     {
       "url": "https://music.apple.com/in/album/love-me-like-you-do-from-fifty-shades-of-grey/1440852851?i=1440853360",
-      "title": "Love Me Like You Do (From \\\"Fifty Shades of Grey\\\")",
+      "title": "Love Me Like You Do (From \"Fifty Shades of Grey\")",
       "artist": "Ellie Goulding"
     },
     {
@@ -233,23 +233,23 @@ window.ABJ_MUSIC = {
     },
     {
       "url": "https://music.apple.com/in/album/banda-bindas-from-aks/1377322302?i=1377323054",
-      "title": "Banda Bindas (From \\\"Aks\\\")",
+      "title": "Banda Bindas (From \"Aks\")",
       "artist": "KK"
     },
     {
       "url": "https://music.apple.com/in/album/i-am-the-best/302381521?i=302381535",
       "title": "I Am the Best",
-      "artist": "Jatin-Lalit"
+      "artist": "Jatin-Lalit & Abhijeet"
     },
     {
       "url": "https://music.apple.com/in/album/bandook-meri-laila-feat-raftaar-sidharth-malhotra/1272689209?i=1272689219",
       "title": "Bandook Meri Laila (feat. Raftaar & Sidharth Malhotra)",
-      "artist": "Sachin-Jigar"
+      "artist": "Sachin-Jigar, Ash King & Jigar Saraiya"
     },
     {
       "url": "https://music.apple.com/in/album/sang-hoon-tere/514419701?i=514419894",
       "title": "Sang Hoon Tere",
-      "artist": "Nikhil D'Souza"
+      "artist": "Nikhil D'Souza & Pritam"
     },
     {
       "url": "https://music.apple.com/in/album/the-reason/1452924276?i=1452924289",
@@ -269,7 +269,7 @@ window.ABJ_MUSIC = {
     {
       "url": "https://music.apple.com/in/album/sweetest-girl-dollar-bill/533016324?i=533016752",
       "title": "Sweetest Girl (Dollar Bill)",
-      "artist": "Wyclef Jean"
+      "artist": "Wyclef Jean, Lil Wayne, Niia & Akon"
     },
     {
       "url": "https://music.apple.com/in/album/dream-on/1704953784?i=1704953790",
@@ -288,18 +288,18 @@ window.ABJ_MUSIC = {
     },
     {
       "url": "https://music.apple.com/in/album/kaliyon-ka-chaman-from-jyoti-remix/1691737449?i=1691737453",
-      "title": "Kaliyon Ka Chaman (From \\\"Jyoti\\\") [Remix]",
-      "artist": "Lata Mangeshkar"
+      "title": "Kaliyon Ka Chaman (From \"Jyoti\") [Remix]",
+      "artist": "Lata Mangeshkar, Bappi Lahiri & Anand Bakshi"
     },
     {
       "url": "https://music.apple.com/in/album/chhod-do-aanchal-zamana-kya-kahega/1338706029?i=1338707185",
       "title": "Chhod Do Aanchal Zamana Kya Kahega",
-      "artist": "Kishore Kumar"
+      "artist": "Kishore Kumar & Asha Bhosle"
     },
     {
       "url": "https://music.apple.com/in/album/pardesia-ye-sach-hai-piya-knockwell-flip/1747919168?i=1747919375",
       "title": "Pardesia Ye Sach Hai Piya (Knockwell Flip)",
-      "artist": "Kishore Kumar"
+      "artist": "Kishore Kumar, Lata Mangeshkar, Rajesh Roshan & Anand Bakshi"
     },
     {
       "url": "https://music.apple.com/in/album/sajna-hai-mujhe-sajna-ke-liye/1366586931?i=1366587245",
@@ -309,12 +309,12 @@ window.ABJ_MUSIC = {
     {
       "url": "https://music.apple.com/in/album/chadti-jawani-remix/1403729316?i=1403729710",
       "title": "Chadti Jawani (Remix)",
-      "artist": "Shreekant Krishnamurthy"
+      "artist": "Shreekant Krishnamurthy & Pallavi Kelkar"
     },
     {
       "url": "https://music.apple.com/in/album/kehdoon-tumhen/1443635134?i=1443635636",
       "title": "Kehdoon Tumhen",
-      "artist": "Kishore Kumar"
+      "artist": "Kishore Kumar & Asha Bhosle"
     },
     {
       "url": "https://music.apple.com/in/album/khaike-paan-banaras-wala/1337325984?i=1337327963",
@@ -323,8 +323,8 @@ window.ABJ_MUSIC = {
     },
     {
       "url": "https://music.apple.com/in/album/chura-liya-hai-tumne-jo-dil-ko-from-yaadon-ki-baaraat/1467721026?i=1467721399",
-      "title": "Chura Liya Hai Tumne Jo Dil Ko (From \\\"Yaadon Ki Baaraat\\\")",
-      "artist": "Asha Bhosle"
+      "title": "Chura Liya Hai Tumne Jo Dil Ko (From \"Yaadon Ki Baaraat\")",
+      "artist": "Asha Bhosle & Mohd. Rafi"
     },
     {
       "url": "https://music.apple.com/in/album/yaad-aa-raha-hai/1672451885?i=1672451891",
@@ -333,13 +333,13 @@ window.ABJ_MUSIC = {
     },
     {
       "url": "https://music.apple.com/in/album/papa-kahte-hain-from-qayamat-se-qayamat-tak/1804847759?i=1804847766",
-      "title": "Papa Kahte Hain (From \\\"Qayamat Se Qayamat Tak\\\")",
+      "title": "Papa Kahte Hain (From \"Qayamat Se Qayamat Tak\")",
       "artist": "Udit Narayan"
     },
     {
       "url": "https://music.apple.com/in/album/neele-neele-ambar-par-male-version/1103772181?i=1103773087",
       "title": "Neele Neele Ambar Par (Male Version)",
-      "artist": "Kalyanji-Anandji"
+      "artist": "Kalyanji-Anandji & Kishore Kumar"
     },
     {
       "url": "https://music.apple.com/in/album/aap-jaisa-koi-feat-feroz-khan/1443457528?i=1443457532",
@@ -349,7 +349,7 @@ window.ABJ_MUSIC = {
     {
       "url": "https://music.apple.com/in/album/babuji-dheere-chalna/1726551501?i=1726551858",
       "title": "Babuji Dheere Chalna",
-      "artist": "Geeta Dutt"
+      "artist": "Geeta Dutt & Majrooh Sultanpuri"
     },
     {
       "url": "https://music.apple.com/in/album/mehbooba-mehbooba/1443485527?i=1443485697",
@@ -374,12 +374,12 @@ window.ABJ_MUSIC = {
     {
       "url": "https://music.apple.com/in/album/celebration-feat-ky-mani-marley/1481484153?i=1481484156",
       "title": "Celebration (feat. Ky-Mani Marley)",
-      "artist": "Maffio"
+      "artist": "Maffio, Farruko & Akon"
     },
     {
       "url": "https://music.apple.com/in/album/killin-me/1630229898?i=1630229900",
       "title": "Killin Me",
-      "artist": "Teemanay"
+      "artist": "Teemanay & Akon"
     },
     {
       "url": "https://music.apple.com/in/album/pocketful-of-sunshine/434569786?i=434569791",
@@ -417,24 +417,24 @@ window.ABJ_MUSIC = {
       "artist": "Anupam Roy"
     },
     {
-      "url": "https://music.apple.com/in/album/moner-manush/1669765207?i=1669765494",
-      "title": "Moner Manush",
-      "artist": "Anupam Roy"
+      "url": "https://music.apple.com/in/album/moner-manush-studio/6775128135?i=6775128573",
+      "title": "Moner Manush (Studio)",
+      "artist": "Anupam Roy, Satyaki Banerjee & Babul Supriyo"
     },
     {
       "url": "https://music.apple.com/in/album/mon-mane-na/1752665246?i=1752665258",
       "title": "Mon Mane Na",
-      "artist": "Zubeen Garg"
+      "artist": "Zubeen Garg & June Banerjee"
     },
     {
       "url": "https://music.apple.com/in/album/prem-ki-bujhini/1752665768?i=1752665775",
       "title": "Prem Ki Bujhini",
-      "artist": "Zubeen Garg"
+      "artist": "Zubeen Garg & Akriti Kakkar"
     },
     {
       "url": "https://music.apple.com/in/album/titli/1115905425?i=1115905448",
       "title": "Titli",
-      "artist": "Chinmayi Sripada"
+      "artist": "Chinmayi Sripada & Gopi Sundar"
     },
     {
       "url": "https://music.apple.com/in/album/apnaa-mujhe-tu-lagaa/1116827254?i=1116827452",
@@ -444,12 +444,12 @@ window.ABJ_MUSIC = {
     {
       "url": "https://music.apple.com/in/album/tha-kar-ke/1133281325?i=1133281327",
       "title": "Tha Kar Ke",
-      "artist": "Pritam"
+      "artist": "Pritam, Neeraj Shridhar, Anvesha, Aakariti, Earl D'Souza & Indie"
     },
     {
       "url": "https://music.apple.com/in/album/jo-tere-sang-from-blood-money/1797750486?i=1797750493",
-      "title": "Jo Tere Sang (From \\\"Blood Money\\\")",
-      "artist": "Jeet Gannguli"
+      "title": "Jo Tere Sang (From \"Blood Money\")",
+      "artist": "Jeet Gannguli & Mustafa Zahid"
     },
     {
       "url": "https://music.apple.com/in/album/u-la-la-male-version-original/1631495748?i=1631495753",
@@ -459,12 +459,12 @@ window.ABJ_MUSIC = {
     {
       "url": "https://music.apple.com/in/album/pagla-hawar-badol-dine-remix/1492704292?i=1492704299",
       "title": "Pagla Hawar Badol Dine (Remix)",
-      "artist": "Shreya Ghoshal"
+      "artist": "Shreya Ghoshal & Nachiketa Chakraborty"
     },
     {
       "url": "https://music.apple.com/in/album/soda-pop/1820264137?i=1820264147",
       "title": "Soda Pop",
-      "artist": "Saja Boys"
+      "artist": "Saja Boys, Andrew Choi, Neckwav, Danny Chung, KEVIN WOO, samUIL Lee & KPop Demon Hunters Cast"
     },
     {
       "url": "https://music.apple.com/in/album/hasnuhana/1019488076?i=1019491726",
@@ -493,18 +493,18 @@ window.ABJ_MUSIC = {
     },
     {
       "url": "https://music.apple.com/in/album/stayin-alive-from-saturday-night-fever-soundtrack/1445668458?i=1445668462",
-      "title": "Stayin' Alive (From \\\"Saturday Night Fever\\\" Soundtrack)",
+      "title": "Stayin' Alive (From \"Saturday Night Fever\" Soundtrack)",
       "artist": "Bee Gees"
     },
     {
       "url": "https://music.apple.com/in/album/moth-to-a-flame/1590610692?i=1590610710",
       "title": "Moth To A Flame",
-      "artist": "Swedish House Mafia"
+      "artist": "Swedish House Mafia & The Weeknd"
     },
     {
       "url": "https://music.apple.com/in/album/windows-live/1881505287?i=1881505291",
       "title": "Windows (Live)",
-      "artist": "Chick Corea"
+      "artist": "Chick Corea, Christian McBride & Brian Blade"
     },
     {
       "url": "https://music.apple.com/in/album/messy/1779924333?i=1779924334",
@@ -519,7 +519,7 @@ window.ABJ_MUSIC = {
     {
       "url": "https://music.apple.com/in/album/abracadabra-gesaffelstein-remix/1808047420?i=1808047423",
       "title": "Abracadabra (Gesaffelstein Remix)",
-      "artist": "Lady Gaga"
+      "artist": "Lady Gaga & Gesaffelstein"
     },
     {
       "url": "https://music.apple.com/in/album/birds/1805820903?i=1805821732",
@@ -534,7 +534,7 @@ window.ABJ_MUSIC = {
     {
       "url": "https://music.apple.com/in/album/hard-fought-hallelujah/1798341007?i=1798341009",
       "title": "Hard Fought Hallelujah",
-      "artist": "Brandon Lake"
+      "artist": "Brandon Lake & Jelly Roll"
     },
     {
       "url": "https://music.apple.com/in/album/all-my-love-remix-feat-ariana-grande-machel-montano/1694819032?i=1694819226",
@@ -564,17 +564,17 @@ window.ABJ_MUSIC = {
     {
       "url": "https://music.apple.com/in/album/azul/1828163403?i=1828163415",
       "title": "AZUL",
-      "artist": "Guru Randhawa"
+      "artist": "Guru Randhawa, Gurjit Gill & Lavish Dhiman"
     },
     {
       "url": "https://music.apple.com/in/album/qatal/1802869021?i=1802869035",
       "title": "Qatal",
-      "artist": "Guru Randhawa"
+      "artist": "Guru Randhawa, Sanjoy & Gill Machhrai"
     },
     {
       "url": "https://music.apple.com/in/album/sirra/1802869021?i=1802869031",
       "title": "Sirra",
-      "artist": "Guru Randhawa"
+      "artist": "Guru Randhawa, Kiran Bajwa & Rony Ajnali"
     },
     {
       "url": "https://music.apple.com/in/album/takin-back-my-love-feat-ciara/1440775580?i=1440775592",
@@ -624,7 +624,7 @@ window.ABJ_MUSIC = {
     {
       "url": "https://music.apple.com/in/album/eenie-meenie/359966550?i=359966562",
       "title": "Eenie Meenie",
-      "artist": "Sean Kingston"
+      "artist": "Sean Kingston & Justin Bieber"
     },
     {
       "url": "https://music.apple.com/in/album/a-thousand-miles/1440865939?i=1440865959",
@@ -642,8 +642,8 @@ window.ABJ_MUSIC = {
       "artist": "Issam Houshan"
     },
     {
-      "url": "https://music.apple.com/in/album/dracula-jennie-remix/1874125260?i=1874125269",
-      "title": "Dracula (JENNIE Remix)",
+      "url": "https://music.apple.com/in/album/dracula-with-jennie/1874125260?i=1874125269",
+      "title": "Dracula (with JENNIE)",
       "artist": "Tame Impala"
     },
     {
@@ -699,7 +699,7 @@ window.ABJ_MUSIC = {
     {
       "url": "https://music.apple.com/in/album/latch/1440856493?i=1440856647",
       "title": "Latch",
-      "artist": "Disclosure"
+      "artist": "Disclosure & Sam Smith"
     },
     {
       "url": "https://music.apple.com/in/album/dtmf/1787022393?i=1787023936",
@@ -739,7 +739,7 @@ window.ABJ_MUSIC = {
     {
       "url": "https://music.apple.com/in/album/heaven-feat-do/1831929092?i=1831929095",
       "title": "Heaven (feat. Do)",
-      "artist": "DJ Sammy"
+      "artist": "DJ Sammy & Yanou"
     },
     {
       "url": "https://music.apple.com/in/album/animal/1446010178?i=1446010424",
@@ -764,7 +764,7 @@ window.ABJ_MUSIC = {
     {
       "url": "https://music.apple.com/in/album/d%C3%A1kiti/1542102907?i=1542103620",
       "title": "D\u00c1KITI",
-      "artist": "Bad Bunny"
+      "artist": "Bad Bunny & JHAYCO"
     },
     {
       "url": "https://music.apple.com/in/album/mutt/1761264561?i=1761264572",
@@ -809,17 +809,17 @@ window.ABJ_MUSIC = {
     {
       "url": "https://music.apple.com/in/album/jamaican-bam-bam/1883679875?i=1883679876",
       "title": "Jamaican (Bam Bam)",
-      "artist": "HUGEL"
+      "artist": "HUGEL & SOLTO (FR)"
     },
     {
       "url": "https://music.apple.com/in/album/fantasy/1880361449?i=1880361475",
       "title": "Fantasy",
-      "artist": "Chris Stussy"
+      "artist": "CHRIS STASSY & KU\u010cKA"
     },
     {
       "url": "https://music.apple.com/in/album/crazy-feat-amira-eldine/1859051613?i=1859051781",
       "title": "Crazy (feat. Amira Eldine)",
-      "artist": "Matt Sassari"
+      "artist": "Matt Sassari, Jack Back & David Guetta"
     },
     {
       "url": "https://music.apple.com/in/album/like-i-do/1872740930?i=1872740934",
@@ -829,22 +829,22 @@ window.ABJ_MUSIC = {
     {
       "url": "https://music.apple.com/in/album/all-the-time/1886683822?i=1886684036",
       "title": "ALL THE TIME",
-      "artist": "John Summit"
+      "artist": "John Summit, The Chainsmokers & Ilsey"
     },
     {
       "url": "https://music.apple.com/in/album/new-religion/1878015313?i=1878015314",
       "title": "New Religion",
-      "artist": "Bebe Rexha"
+      "artist": "Bebe Rexha & Faithless"
     },
     {
       "url": "https://music.apple.com/in/album/echo/1891104991?i=1891104992",
       "title": "Echo",
-      "artist": "The Chainsmokers"
+      "artist": "The Chainsmokers & Oaks"
     },
     {
       "url": "https://music.apple.com/in/album/club-bizarre/1870355077?i=1870355078",
       "title": "Club Bizarre",
-      "artist": "Alok"
+      "artist": "Alok, Faithless, Sam Harper & Alex Christensen"
     },
     {
       "url": "https://music.apple.com/in/album/shawties-in-saree/1845851966?i=1845851968",
@@ -869,7 +869,7 @@ window.ABJ_MUSIC = {
     {
       "url": "https://music.apple.com/in/album/shades-of-blue/1874015470?i=1874015488",
       "title": "SHADES OF BLUE",
-      "artist": "John Summit"
+      "artist": "John Summit, Devault & Julia Church"
     },
     {
       "url": "https://music.apple.com/in/album/boombastic/775997117?i=775997122",
@@ -914,12 +914,12 @@ window.ABJ_MUSIC = {
     {
       "url": "https://music.apple.com/in/album/headlights-feat-kiddo/1606935060?i=1606935277",
       "title": "Headlights (feat. KIDDO)",
-      "artist": "Alok"
+      "artist": "Alok & Alan Walker"
     },
     {
       "url": "https://music.apple.com/in/album/dont-want-your-love/1851368154?i=1851368163",
       "title": "Don't Want Your Love",
-      "artist": "ILLENIUM"
+      "artist": "ILLENIUM & Ellie Goulding"
     },
     {
       "url": "https://music.apple.com/in/album/the-great-divide/1872239868?i=1872239886",
@@ -944,10 +944,10 @@ window.ABJ_MUSIC = {
     {
       "url": "https://music.apple.com/in/album/the-time-is-now/404241547?i=404241548",
       "title": "The Time Is Now",
-      "artist": "John Cena"
+      "artist": "John Cena & Tha Trademarc"
     },
     {
-      "url": "https://music.apple.com/in/album/metalingus-edges-wwe-theme/1681388667?i=1681388668",
+      "url": "https://music.apple.com/in/album/metalingus-edges-wwe-theme/6805991437?i=6805991438",
       "title": "Metalingus (Edge's WWE Theme)",
       "artist": "It Lives, It Breathes"
     },
@@ -979,7 +979,7 @@ window.ABJ_MUSIC = {
     {
       "url": "https://music.apple.com/in/album/right-now/404241547?i=404241560",
       "title": "Right Now",
-      "artist": "John Cena"
+      "artist": "John Cena & Tha Trademarc"
     },
     {
       "url": "https://music.apple.com/in/album/unstable/315026747?i=315026779",
@@ -989,12 +989,12 @@ window.ABJ_MUSIC = {
     {
       "url": "https://music.apple.com/in/album/keep-frontin-feat-bumpy-knuckles/404241547?i=404241564",
       "title": "Keep Frontin' (feat. Bumpy Knuckles)",
-      "artist": "John Cena"
+      "artist": "John Cena & Tha Trademarc"
     },
     {
       "url": "https://music.apple.com/in/album/if-it-all-ended-tomorrow/404241547?i=404241575",
       "title": "If It All Ended Tomorrow",
-      "artist": "John Cena"
+      "artist": "John Cena & Tha Trademarc"
     },
     {
       "url": "https://music.apple.com/in/album/wwe-i-wont-do-what-you-tell-me-stone-cold-steve-austin/443701278?i=443701280",
@@ -1014,7 +1014,7 @@ window.ABJ_MUSIC = {
     {
       "url": "https://music.apple.com/in/album/mcarthur/1871231823?i=1871231844",
       "title": "McArthur",
-      "artist": "HARDY"
+      "artist": "HARDY, Eric Church, Morgan Wallen & Tim McGraw"
     },
     {
       "url": "https://music.apple.com/in/album/blood-runs-thicker/1878749108?i=1878749332",
@@ -1099,17 +1099,17 @@ window.ABJ_MUSIC = {
     {
       "url": "https://music.apple.com/in/album/no-shape-without-you/1875351242?i=1875351243",
       "title": "No Shape Without You",
-      "artist": "Shimza"
+      "artist": "Shimza & LevyM"
     },
     {
       "url": "https://music.apple.com/in/album/shes-a-devil/1890195198?i=1890195202",
       "title": "She's A Devil",
-      "artist": "Layton Giordani"
+      "artist": "Layton Giordani & AR/CO"
     },
     {
       "url": "https://music.apple.com/in/album/think-about-us/1881610862?i=1881610869",
       "title": "Think About Us",
-      "artist": "Sonny Fodera"
+      "artist": "Sonny Fodera, D.O.D & Poppy Baskcomb"
     },
     {
       "url": "https://music.apple.com/in/album/shine-again/1887991688?i=1887991690",
@@ -1119,12 +1119,12 @@ window.ABJ_MUSIC = {
     {
       "url": "https://music.apple.com/in/album/dont-follow-me-be-my-lover-radio-edit/1887577430?i=1887577434",
       "title": "Don't Follow Me (Be My Lover) [Radio Edit]",
-      "artist": "DJ Sammy"
+      "artist": "DJ Sammy & Chris Diver"
     },
     {
       "url": "https://music.apple.com/in/album/something-about-u/1867832221?i=1867832222",
       "title": "Something About U",
-      "artist": "&friends"
+      "artist": "&friends & JOSEPH"
     },
     {
       "url": "https://music.apple.com/in/album/porch-light/1872239868?i=1872239892",
@@ -1134,7 +1134,7 @@ window.ABJ_MUSIC = {
     {
       "url": "https://music.apple.com/in/album/dil-ki-baatein/1894183284?i=6762450305",
       "title": "Dil Ki Baatein",
-      "artist": "Kumar Sanu"
+      "artist": "Kumar Sanu & Anuradha Paudwal"
     },
     {
       "url": "https://music.apple.com/in/album/obvious/1891759134?i=1891759136",
@@ -1149,7 +1149,7 @@ window.ABJ_MUSIC = {
     {
       "url": "https://music.apple.com/in/album/back-to-the-305/1893377858?i=1893377883",
       "title": "Back to the 305",
-      "artist": "Omar+"
+      "artist": "Omar+ & Luke Dean"
     },
     {
       "url": "https://music.apple.com/in/album/fastest-gun-alive/1874700242?i=1874700373",
@@ -1159,7 +1159,7 @@ window.ABJ_MUSIC = {
     {
       "url": "https://music.apple.com/in/album/aafreen-2-0/1888086949?i=1888086950",
       "title": "Aafreen 2.0",
-      "artist": "Salim-Sulaiman"
+      "artist": "Salim-Sulaiman, Salim Merchant, Taylor Jones & Amitabh Bhattacharya"
     },
     {
       "url": "https://music.apple.com/in/album/dear-god/1481454040?i=1481454041",
@@ -1203,13 +1203,13 @@ window.ABJ_MUSIC = {
     },
     {
       "url": "https://music.apple.com/in/album/hitman-bret-hitman-hart/6773868632?i=6773868634",
-      "title": "Hitman (Bret \\\"Hitman\\\" Hart)",
-      "artist": "Jimmy Hart"
+      "title": "Hitman (Bret \"Hitman\" Hart)",
+      "artist": "Jimmy Hart & JJ Maguire"
     },
     {
       "url": "https://music.apple.com/in/album/just-another-day/404241547?i=404241562",
       "title": "Just Another Day",
-      "artist": "John Cena"
+      "artist": "John Cena & Tha Trademarc"
     },
     {
       "url": "https://music.apple.com/in/album/friends/1196876429?i=1196877377",
@@ -1264,7 +1264,7 @@ window.ABJ_MUSIC = {
     {
       "url": "https://music.apple.com/in/album/ma-gazelle/1655045943?i=1655045944",
       "title": "Ma Gazelle",
-      "artist": "Salma Rachid"
+      "artist": "Salma Rachid & Mok Saib"
     },
     {
       "url": "https://music.apple.com/in/album/adios/1474783603?i=1474783604",
@@ -1319,7 +1319,7 @@ window.ABJ_MUSIC = {
     {
       "url": "https://music.apple.com/in/album/call-it-love/1643055019?i=1643055021",
       "title": "Call It Love",
-      "artist": "Felix Jaehn"
+      "artist": "felix jaehn & Ray Dalton"
     },
     {
       "url": "https://music.apple.com/in/album/telephone-feat-beyonc%C3%A9/1476727669?i=1476727675",
@@ -1327,7 +1327,7 @@ window.ABJ_MUSIC = {
       "artist": "Lady Gaga"
     },
     {
-      "url": "https://music.apple.com/in/album/with-or-without-you/1858630005?i=1858630006",
+      "url": "https://music.apple.com/in/album/with-or-without-you/6808679330?i=6808679337",
       "title": "with or without (you)",
       "artist": "Joon"
     },
@@ -1347,19 +1347,19 @@ window.ABJ_MUSIC = {
       "artist": "Corbyn Besson"
     },
     {
-      "url": "https://music.apple.com/in/album/why-am-i-here/1888615442?i=1888615780",
+      "url": "https://music.apple.com/in/album/why-am-i-here/6816250705?i=6816250918",
       "title": "Why Am I Here",
       "artist": "Presley Regier"
     },
     {
       "url": "https://music.apple.com/in/album/what-now/404241547?i=404241572",
       "title": "What Now",
-      "artist": "John Cena"
+      "artist": "John Cena & Tha Trademarc"
     },
     {
       "url": "https://music.apple.com/in/album/hi-jack/1825380077?i=1825380079",
       "title": "Hi Jack",
-      "artist": "408"
+      "artist": "408 & Levi Hummon"
     },
     {
       "url": "https://music.apple.com/in/album/jennifer-lost-the-war/1440951299?i=1440951301",
@@ -1370,11 +1370,6 @@ window.ABJ_MUSIC = {
       "url": "https://music.apple.com/in/album/intro/1850810462?i=1850810463",
       "title": "Intro",
       "artist": "The xx"
-    },
-    {
-      "url": "https://music.apple.com/in/album/josie/1440844811?i=1440844835",
-      "title": "Toxicity",
-      "artist": "System Of A Down"
     },
     {
       "url": "https://music.apple.com/in/album/josie/1440844811?i=1440844835",
@@ -1424,7 +1419,7 @@ window.ABJ_MUSIC = {
     {
       "url": "https://music.apple.com/in/album/scream/310505551?i=310505567",
       "title": "Scream",
-      "artist": "Michael Jackson"
+      "artist": "Michael Jackson & Janet Jackson"
     },
     {
       "url": "https://music.apple.com/in/album/every-breath-you-take-remastered-2023/1744158559?i=1744158568",
@@ -1464,7 +1459,7 @@ window.ABJ_MUSIC = {
     {
       "url": "https://music.apple.com/in/album/toms-diner/1469197339?i=1469197651",
       "title": "Tom's Diner",
-      "artist": "AnnenMayKantereit"
+      "artist": "AnnenMayKantereit & Giant Rooks"
     },
     {
       "url": "https://music.apple.com/in/album/what-makes-you-beautiful/452514272?i=452514301",
@@ -1489,12 +1484,12 @@ window.ABJ_MUSIC = {
     {
       "url": "https://music.apple.com/in/album/haan-tu-hain/299583022?i=299583030",
       "title": "Haan Tu Hain",
-      "artist": "KK"
+      "artist": "KK & Pritam"
     },
     {
       "url": "https://music.apple.com/in/album/tujhe-sochta-hoon/514419701?i=514419708",
       "title": "Tujhe Sochta Hoon",
-      "artist": "KK"
+      "artist": "KK & Pritam"
     }
   ]
 };

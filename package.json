@@ -1,8 +1,12 @@
 {
-  "scripts": {
-    "start": "python3 -m http.server 8080 --bind 127.0.0.1"
-  },
-  "dependencies": {
-    "aos": "^2.3.4"
-  }
+	"scripts": {
+		"start": "python3 -m http.server 8080 --bind 127.0.0.1",
+		"test": "node tests/static.test.mjs",
+		"test:static": "node tests/static.test.mjs",
+		"test:media": "node tests/media-a11y.test.mjs",
+		"test:browser": "echo \"Run npm start, then open http://127.0.0.1:8080/tests/browser.html\""
+	},
+	"dependencies": {
+		"aos": "^2.3.4"
+	}
 }
